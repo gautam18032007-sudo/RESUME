@@ -1,8 +1,9 @@
-/* ============ CONFIG — edit these (TO CONFIRM) ============ */
+/* ============ CONFIG ============ */
 const CONFIG = {
-  email: 'your-email@example.com',      // TO CONFIRM
-  discord: 'your-discord-handle',       // TO CONFIRM
-  linkedin: '#',                        // TO CONFIRM: full LinkedIn URL
+  email: 'gautam18032007@gmail.com',
+  phone: '+91 9256949605',
+  discord: 'gautam037035',
+  linkedin: 'https://www.linkedin.com/in/gautam-sharma-188516330',
   hasResume: false,                     // set true once assets/Gautam-Sharma-Resume.pdf exists
 };
 
@@ -56,6 +57,7 @@ themeBtn.addEventListener('click', () => setTheme(doc.dataset.theme === 'light' 
 
 /* ---------- config wiring ---------- */
 $('#mail').textContent = CONFIG.email; $('#mail').href = 'mailto:' + CONFIG.email;
+$('#ph').textContent = CONFIG.phone; $('#ph').href = 'tel:' + CONFIG.phone.replace(/\s+/g, '');
 $('#dc').textContent = CONFIG.discord;
 $('#li').href = CONFIG.linkedin;
 $('#year').textContent = new Date().getFullYear();
@@ -380,7 +382,8 @@ function fromHash(){
 const toast = $('#toast');
 function showToast(){ gsap.fromTo(toast, { opacity:0, y:40 }, { opacity:1, y:0, duration:.4, ease:'power3.out' }); gsap.to(toast, { opacity:0, y:40, delay:1.4, duration:.4 }); }
 $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  const v = b.dataset.copy === 'email' ? CONFIG.email : CONFIG.discord;
+  const map = { email: CONFIG.email, phone: CONFIG.phone, discord: CONFIG.discord };
+  const v = map[b.dataset.copy] || '';
   try { await navigator.clipboard.writeText(v); } catch(e){}
   showToast();
 }));
