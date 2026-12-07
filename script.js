@@ -11,9 +11,17 @@
   // role: leave '' to hide "My role" until you confirm it. See TO CONFIRM note in index.html.
   const PROJECTS = [
     {
-      slug: 'zenzebra-sales-crm', shots: 0, title: 'ZenZebra Sales CRM', url: 'sales-crm', tags: ['CRM', 'Dashboard'],
-      cap: 'The app is login-protected, so this is the sign-in screen. Add a dashboard screenshot as shot-1.webp.',
-      overview: 'A sales dashboard for ZenZebra’s stores. Sales data comes in from Excel uploads and from Odoo, is stored in a Neon Postgres database, and is shown through filters, comparisons and analytics pages.',
+      slug: 'zenzebra-sales-crm', shots: 0, title: 'ZenZebra Sales CRM', kicker: 'CRM Dashboard', url: 'sales-crm', tags: ['CRM', 'Dashboard'],
+      cap: 'Nothing hidden: inspect the live login screen inside.',
+      quoteLabel: 'Built with Next.js & Postgres',
+      quote: '\u201cReconciles store sales totals across Excel uploads and Odoo webhooks.\u201d',
+      lines: [
+        'Ingests daily store sales from Excel workbooks and Odoo sync.',
+        'Writes reconciled metrics into a Neon Postgres database.',
+        'Exposes protected audit pages to match source totals.'
+      ],
+      wm: '<rect x="10" y="14" width="60" height="52" rx="8" stroke="currentColor" stroke-width="1.35"/><path d="M22 48V36M35 48V28M48 48V38M61 48V24" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>',
+      overview: 'A sales dashboard for ZenZebra\u2019s stores. Sales data comes in from Excel uploads and from Odoo, is stored in a Neon Postgres database, and is shown through filters, comparisons and analytics pages.',
       role: '',
       built: [
         'Two data paths feeding one analytics layer: Excel uploads through a staging table, and an Odoo sync with webhooks plus an always-on worker.',
@@ -23,8 +31,16 @@
       stack: ['Next.js', 'TypeScript', 'Neon Postgres', 'Odoo', 'TanStack Query', 'Zustand']
     },
     {
-      slug: 'contract-generator', shots: 2, title: 'Contract Generator', url: 'contract-tool', tags: ['Automation', 'Documents'],
-      cap: 'Proforma invoice module and dashboard, running locally. The last image is the certificate template the tool fills in.',
+      slug: 'contract-generator', shots: 2, title: 'Contract Generator', kicker: 'Document Pipeline', url: 'contract-tool', tags: ['Automation', 'Documents'],
+      cap: 'Real workspace & certificate template screenshots inside.',
+      quoteLabel: 'Built with Next.js & Sheets',
+      quote: '\u201cFills DOCX contract templates and keeps sequential PDF numbering.\u201d',
+      lines: [
+        'Reads vendor and employee fields straight from Google Sheets.',
+        'Fills DOCX agreement templates and exports ready PDFs.',
+        'Keeps sequential reference numbering and full history.'
+      ],
+      wm: '<path d="M20 12h28l14 14v42H20V12Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M48 12v14h14M28 38h24M28 48h16" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>',
       overview: 'An internal ZenZebra tool that generates contracts and documents. It reads party details from Google Sheets, fills DOCX templates, converts them to PDF and keeps a numbered history of everything generated.',
       role: '',
       built: [
@@ -32,13 +48,21 @@
         'A template engine that replaces placeholders inside DOCX files, including pronouns by gender.',
         'PF and CTC salary breakup that matches the reference Excel sheet to the rupee.',
         'Sequential contract numbers and a JSON history, with no database and no login.',
-        'Moved over from an earlier Python and Tkinter desktop app.'
+        'Moved over from an earlier Python desktop app.'
       ],
-      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind', 'Google Sheets', 'Gotenberg']
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind', 'Google Sheets']
     },
     {
-      slug: 'zz-barcode', shots: 1, title: 'ZZ Barcode', url: 'label-editor', tags: ['Tooling', 'Print'],
-      cap: 'The label editor running locally with sample products I added by hand.',
+      slug: 'zz-barcode', shots: 1, title: 'ZZ Barcode', kicker: 'Label Tooling', url: 'label-editor', tags: ['Tooling', 'Print'],
+      cap: 'Local browser label editor screenshots inside.',
+      quoteLabel: 'Built with jsbarcode & Odoo',
+      quote: '\u201cComposes calibrated A4 SKU sticker sheets on ordinary printers.\u201d',
+      lines: [
+        'Loads store SKUs manually, via Excel upload, or live Odoo query.',
+        'Draws sharp EAN barcodes on calibrated A4 print sheets.',
+        'Supports multi-select batch fill, undo/redo, and print checks.'
+      ],
+      wm: '<rect x="10" y="18" width="60" height="44" rx="6" stroke="currentColor" stroke-width="1.35"/><path d="M20 30v20M26 30v20M31 30v20M39 30v20M44 30v20M51 30v20M58 30v20" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>',
       overview: 'A web-based barcode label generator. You build a print-ready A4 label sheet in the browser, put products on the labels and print on an ordinary printer.',
       role: '',
       built: [
@@ -50,30 +74,46 @@
       stack: ['Next.js 16', 'React 19', 'TypeScript', 'jsbarcode', 'next-intl', 'Odoo']
     },
     {
-      slug: 'website-contact-scraper', shots: 2, title: 'Contact Scraper', url: 'scraper.py', tags: ['Python', 'Data'],
-      cap: 'Terminal run and code screenshots from the Athens Python task.',
+      slug: 'website-contact-scraper', shots: 2, title: 'Contact Scraper', kicker: 'Python Automation', url: 'scraper.py', tags: ['Python', 'Data'],
+      cap: 'Real terminal & export run screenshots inside.',
+      quoteLabel: 'Built with Python & PostgreSQL',
+      quote: '\u201cExtracts company contacts cleanly into PostgreSQL and Excel tables.\u201d',
+      lines: [
+        'Accepts target company websites and crawls public contact pages.',
+        'Extracts emails, phones, addresses, and JSON-LD company metadata.',
+        'Saves cleaned records into PostgreSQL and styled Excel files.'
+      ],
+      wm: '<circle cx="40" cy="40" r="24" stroke="currentColor" stroke-width="1.35"/><ellipse cx="40" cy="40" rx="11" ry="24" stroke="currentColor" stroke-width="1.35"/><path d="M16 40h48" stroke="currentColor" stroke-width="1.35"/>',
       overview: 'A Python scraper that takes one or many websites and collects publicly listed contact and company details. Results go into a PostgreSQL table and a styled Excel file.',
       role: 'Built for the Athens Python task.',
       built: [
         'Finds contact, about and similar pages when the homepage has no details.',
-        'Extracts emails, phone numbers, addresses and social links with BeautifulSoup, regex and JSON-LD.',
+        'Extracts emails, phone numbers, addresses and social links with structured parsing, regex and JSON-LD.',
         'Retries failed requests with backoff, logs every run, and keeps going if the database is down.',
         'Unit tests for the extractors.'
       ],
-      stack: ['Python', 'BeautifulSoup', 'pandas', 'PostgreSQL', 'openpyxl']
+      stack: ['Python', 'pandas', 'PostgreSQL', 'openpyxl']
     },
     {
-      slug: 'folder-inventory-scanner', shots: 0, title: 'Folder Scanner', url: 'folder_scanner.py', tags: ['Python', 'Utility'],
-      cap: 'Real output from running the script on the sample data in the repo.',
+      slug: 'folder-inventory-scanner', shots: 0, title: 'Folder Scanner', kicker: 'File Utility CLI', url: 'folder_scanner.py', tags: ['Python', 'Utility'],
+      cap: 'Terminal inventory run against repository sample files.',
+      quoteLabel: 'Built with Python CLI',
+      quote: '\u201cIndexes local directories and zip archives into CSV manifests.\u201d',
+      lines: [
+        'Walks local folders or compressed zip archives without unpacking.',
+        'Applies optional filters by file extension and minimum size.',
+        'Writes structured CSV inventories, text reports, and run logs.'
+      ],
+      wm: '<path d="M12 22h22l6 8h28v30H12V22Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M24 44h32M24 52h20" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>',
       overview: 'Scans a folder, or the contents of a zip file without extracting it, and writes an inventory of the files it finds: path, extension and size.',
       role: 'Author. Written for the Athens Python task, June 2026.',
       built: [
         'Optional filters by extension and minimum size.',
         'Writes output.csv, report.txt and a log file for every run.',
         'Prints a summary by folder, category and extension.',
-        'Opens a native folder picker, or runs from the command line with --path.'
+        'Runs from the command line with --path or interactive selection.'
       ],
-      stack: ['Python', 'Standard library', 'Tkinter']
+      stack: ['Python', 'Standard library', 'CSV']
     }
   ];
 
@@ -87,7 +127,7 @@
   $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const v = b.dataset.copy;
     try { await navigator.clipboard.writeText(v); }
-    catch { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+    catch { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch { } t.remove(); }
     showToast('Copied');
   }));
   $('#yr').textContent = new Date().getFullYear();
@@ -126,6 +166,218 @@
     if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 }); else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   }));
 
+  /* ---------- scoped #work left-edge stipple clouds ---------- */
+  const workCanvas = $('#work-stipple');
+  if (workCanvas && !RM) {
+    const ctx = workCanvas.getContext('2d');
+    const lobes = [
+      { cx: 18, cy: 0.24, rx: 46, ry: 0.09, n: 190 },
+      { cx: 34, cy: 0.42, rx: 64, ry: 0.12, n: 260 },
+      { cx: 14, cy: 0.60, rx: 44, ry: 0.09, n: 160 }
+    ];
+    const pts = [];
+    lobes.forEach((lobe) => {
+      for (let i = 0; i < lobe.n; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const rad = Math.pow(Math.random(), 0.72);
+        const dx = Math.cos(ang) * rad * lobe.rx + lobe.cx;
+        const dy = Math.sin(ang) * rad * lobe.ry + lobe.cy;
+        if (dx < -4) continue;
+        const isRed = i % 10 === 0;
+        const isWine = i % 6 === 0 && !isRed;
+        pts.push({
+          x: dx,
+          y: dy,
+          r: isRed ? 1.45 : 0.75 + Math.random() * 1.15,
+          ph: Math.random() * Math.PI * 2,
+          sp: 0.25 + Math.random() * 0.45,
+          col: isRed ? '255,31,45' : isWine ? '114,47,55' : '236,211,181',
+          a: (1 - rad * 0.56) * (isRed ? 0.75 : 0.72)
+        });
+      }
+    });
+    let cw = 0, ch = 0, wOn = true, wRaf = null;
+    const resizeWorkCanvas = () => {
+      const sticky = $('.work-sticky') || $('#work');
+      const box = sticky.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = 230; ch = Math.max(box.height, 440);
+      workCanvas.width = cw * dpr;
+      workCanvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const drawStipple = (t) => {
+      if (document.hidden || !wOn) { wRaf = null; return; }
+      const s = t * 0.001;
+      ctx.clearRect(0, 0, cw, ch);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const x = p.x + Math.sin(s * p.sp + p.ph) * 4.5;
+        const y = p.y * ch + Math.cos(s * p.sp + p.ph) * 3.5;
+        const alpha = Math.max(0.06, p.a * (0.7 + 0.3 * Math.sin(s * p.sp * 1.4 + p.ph)));
+        ctx.fillStyle = `rgba(${p.col},${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      wRaf = requestAnimationFrame(drawStipple);
+    };
+    const startWorkStipple = () => { if (!wRaf && wOn && !document.hidden) wRaf = requestAnimationFrame(drawStipple); };
+    resizeWorkCanvas();
+    startWorkStipple();
+    window.addEventListener('resize', resizeWorkCanvas, { passive: true });
+    new IntersectionObserver((es) => { wOn = es[0].isIntersecting; if (wOn) startWorkStipple(); }, { rootMargin: '240px' }).observe($('#work'));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) startWorkStipple(); });
+  }
+
+  /* ---------- specular light sheen tracking cursor on #fpanel ---------- */
+  const fpanelEl = $('#fpanel');
+  if (fpanelEl && !RM && FINE) {
+    fpanelEl.addEventListener('mousemove', (e) => {
+      const r = fpanelEl.getBoundingClientRect();
+      fpanelEl.style.setProperty('--mx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      fpanelEl.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+    }, { passive: true });
+    fpanelEl.addEventListener('mouseleave', () => {
+      fpanelEl.style.setProperty('--mx', '68%');
+      fpanelEl.style.setProperty('--my', '8%');
+    });
+  }
+
+  /* ---------- fanned project deck (Projects 1-5) + right detail card ---------- */
+  const fcards = $$('.fcard');
+  const desktopMq = matchMedia('(min-width: 1025px)');
+  let sel = 0;
+  let isDeckHovered = false;
+  let swapTimer = null;
+
+  function applyCardContent(i) {
+    const p = PROJECTS[i];
+    if (!p) return;
+
+    const wm = $('#fp-wm');
+    const lines = $('#fp-lines');
+    const stackLabel = $('#fp-stack-label');
+    const img = $('#fp-img');
+    const sub = $('.fp-sub');
+    const pips = $$('#fp-pips button');
+    const fitCover = p.slug === 'website-contact-scraper' || p.slug === 'folder-inventory-scanner';
+
+    $('#fp-kicker').textContent = `Project ${String(i + 1).padStart(2, '0')} \u00b7 ${p.kicker}`;
+    $('#fp-title').textContent = p.title;
+    if (lines) lines.innerHTML = p.lines.map((line) => `<p>${line}</p>`).join('');
+    if (wm) wm.innerHTML = p.wm;
+    if (stackLabel) stackLabel.textContent = p.quoteLabel;
+    $('#fp-stack').textContent = p.quote;
+    if (img) {
+      img.src = `assets/projects/${p.slug}/cover.webp`;
+      img.alt = `${p.title} screenshot`;
+      img.classList.toggle('fit', fitCover);
+    }
+    $('#fp-cap').textContent = p.cap;
+    $('#fp-open').dataset.slug = p.slug;
+    if (sub) sub.textContent = `${String(i + 1).padStart(2, '0')} of ${String(PROJECTS.length).padStart(2, '0')} \u00b7 case study & gallery`;
+    pips.forEach((dot, k) => dot.classList.toggle('on', k === i));
+  }
+
+  function selectCard(i, animate = false) {
+    if (!fcards.length) return;
+    const next = ((i % fcards.length) + fcards.length) % fcards.length;
+    const changed = next !== sel;
+    sel = next;
+
+    fcards.forEach((c, k) => {
+      const on = k === sel;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    const swapEl = $('#fp-swap');
+    if (animate && changed && swapEl && !RM) {
+      clearTimeout(swapTimer);
+      swapEl.classList.add('is-changing');
+      swapTimer = setTimeout(() => {
+        applyCardContent(sel);
+        swapEl.classList.remove('is-changing');
+      }, 120);
+    } else {
+      applyCardContent(sel);
+    }
+  }
+
+  const fanEl = $('#fan');
+  if (fanEl) {
+    fanEl.addEventListener('mouseenter', () => { isDeckHovered = true; });
+    fanEl.addEventListener('mouseleave', () => { isDeckHovered = false; });
+  }
+
+  function applyCardDeals(progress) {
+    if (!fcards.length) return;
+    if (!desktopMq.matches || RM || !hasGSAP) {
+      fcards.forEach((c) => {
+        c.style.setProperty('--deal', '1');
+        c.classList.remove('is-hidden');
+      });
+      return;
+    }
+    const ranges = [
+      [0, 0],
+      [0.06, 0.24],
+      [0.28, 0.46],
+      [0.50, 0.68],
+      [0.72, 0.90]
+    ];
+    let topVisible = 0;
+    fcards.forEach((c, k) => {
+      if (k === 0) {
+        c.style.setProperty('--deal', '1');
+        c.classList.remove('is-hidden');
+        return;
+      }
+      const [s, e] = ranges[k];
+      const raw = Math.max(0, Math.min(1, (progress - s) / (e - s)));
+      const eased = 1 - Math.pow(1 - raw, 3);
+      c.style.setProperty('--deal', eased.toFixed(4));
+      c.classList.toggle('is-hidden', eased < 0.08);
+      if (raw >= 0.35) topVisible = k;
+    });
+    if (!isDeckHovered && topVisible !== sel) selectCard(topVisible, true);
+  }
+
+  function jumpToProject(idx) {
+    const track = $('#work-track');
+    if (hasGSAP && desktopMq.matches && !RM && track) {
+      const stops = [0.02, 0.25, 0.47, 0.69, 0.93];
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const dist = Math.max(0, track.offsetHeight - window.innerHeight);
+      const targetY = top + dist * (stops[idx] || 0);
+      if (lenis) lenis.scrollTo(targetY, { duration: 0.9 });
+      else window.scrollTo({ top: targetY, behavior: 'smooth' });
+      return;
+    }
+    selectCard(idx, true);
+  }
+
+  $$('#fp-pips button').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToProject(Number(btn.dataset.pip)));
+  });
+
+  if (hasGSAP && desktopMq.matches && !RM) applyCardDeals(0);
+
+  fcards.forEach((card, i) => {
+    card.addEventListener('mouseenter', () => { if (desktopMq.matches) selectCard(i, true); });
+    card.addEventListener('focus', () => selectCard(i, true));
+    card.addEventListener('click', () => {
+      if (desktopMq.matches) {
+        if (sel === i) openProject(card.dataset.slug);
+        else selectCard(i, true);
+      } else {
+        selectCard(i, false);
+        openProject(card.dataset.slug);
+      }
+    });
+  });
+
   /* ---------- case-study drawer ---------- */
   const drawer = $('#drawer'), overlay = $('#overlay');
   let cur = -1, slide = 0, slides = [], lastFocus = null;
@@ -137,12 +389,6 @@
     slides[0].fit = fitCover;
     for (let n = 1; n <= p.shots; n++) slides.push({ src: imgBase(p.slug) + `shot-${n}.webp`, fit: fitCover });
   }
-  function renderStage() {
-    const s = slides[slide]; if (!s) return;
-    const p = PROJECTS[cur];
-    $('#d-stage').innerHTML = `<img src="${s.src}" alt="${p.title}, screenshot ${slide + 1}" width="1600" height="1000" class="${s.fit ? 'fit' : ''}">`;
-    renderDots();
-  }
   function renderDots() {
     const box = $('#d-dots'); box.innerHTML = '';
     if (slides.length < 2) return;
@@ -153,9 +399,16 @@
       box.appendChild(b);
     });
   }
+  function renderStage() {
+    const s = slides[slide]; if (!s) return;
+    const p = PROJECTS[cur];
+    $('#d-stage').innerHTML = `<img src="${s.src}" alt="${p.title}, screenshot ${slide + 1}" width="1600" height="1000" class="${s.fit ? 'fit' : ''}">`;
+    renderDots();
+  }
   function renderProject(i) {
     cur = i; slide = 0;
     const p = PROJECTS[i];
+    selectCard(i);
     $('#d-count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
     $('#d-title').textContent = p.title;
     $('#d-cap').textContent = p.cap;
@@ -192,13 +445,208 @@
     history.replaceState(null, '', '#work');
     if (lastFocus) lastFocus.focus();
   }
-  $$('[data-open]').forEach((b) => b.addEventListener('click', () => openProject(b.dataset.open)));
+  if ($('#fp-open')) $('#fp-open').addEventListener('click', (e) => openProject(e.currentTarget.dataset.slug));
+  if ($('#fp-expand')) $('#fp-expand').addEventListener('click', () => openProject(PROJECTS[sel].slug));
+  if ($('#fp-shot-btn')) $('#fp-shot-btn').addEventListener('click', () => openProject(PROJECTS[sel].slug));
   $('#d-close').addEventListener('click', closeDrawer);
   overlay.addEventListener('click', closeDrawer);
   $('#d-prev').addEventListener('click', () => openProject(PROJECTS[(cur - 1 + PROJECTS.length) % PROJECTS.length].slug));
   $('#d-next').addEventListener('click', () => openProject(PROJECTS[(cur + 1) % PROJECTS.length].slug));
+  /* ---------- clickable experience & college badge modal ---------- */
+  const EXP_DATA = [
+    {
+      id: 'white-athens',
+      kicker: 'Company & Internship',
+      title: 'White Athens Software',
+      sub: 'AI Intern \u00b7 1 June \u2013 31 July 2026 \u00b7 Remote',
+      photo: 'assets/badges/white-athens.png',
+      facts: [['Role', 'AI Intern'], ['Dates', '1 June \u2013 31 July 2026'], ['Mode', 'Remote'], ['Official Site', 'whiteathens.com']],
+      about: 'White Athens Software is an enterprise AI consulting and engineering company building agentic automation workflows, hybrid retrieval pipelines, and intelligent document processing systems.',
+      work: [
+        'Worked on Artificial Intelligence, Generative AI, and Intelligent Automation tasks.',
+        'Built Python contact scraping scripts writing structured output to PostgreSQL and Excel.',
+        'Created directory and ZIP archive inventory utilities generating CSV manifests and logs.'
+      ],
+      url: 'https://whiteathens.com',
+      urlLabel: 'Visit whiteathens.com'
+    },
+    {
+      id: 'zenzebra',
+      kicker: 'Company & Internship',
+      title: 'ZenZebra (Bohemian Curations Pvt. Ltd.)',
+      sub: 'AI Intern \u00b7 29 June \u2013 1 October \u00b7 Okhla, New Delhi',
+      photo: 'assets/badges/zenzebra.png',
+      facts: [['Role', 'AI Intern'], ['Dates', '29 June \u2013 1 October'], ['Head Office', 'A-11, Okhla Phase I, New Delhi'], ['Official Site', 'zenzebra.in']],
+      about: 'ZenZebra runs curated \u201cBreakSpots\u201d micro-stores inside corporate offices, coworking hubs, and fitness venues across India, bringing D2C snack, wellness, and lifestyle brands to physical spaces.',
+      work: [
+        'Built the ZenZebra Sales CRM dashboard syncing store Excel spreadsheets and Odoo records into Neon Postgres with audit views.',
+        'Developed Contract Generator reading Google Sheets rows to fill DOCX agreements and output sequentially numbered PDFs.',
+        'Built ZZ Barcode to compose printable A4 barcode label sheets manually, from Excel sheets, or from Odoo.'
+      ],
+      url: 'https://www.zenzebra.in',
+      urlLabel: 'Visit zenzebra.in'
+    },
+    {
+      id: 'overview',
+      kicker: 'Developer Profile',
+      title: 'Gautam Sharma',
+      sub: 'Full-Stack Developer & AI Automation Builder \u00b7 New Delhi',
+      photo: 'assets/portrait.webp',
+      facts: [['Degree', 'B.Tech CSE (2024\u20132028)'], ['College', 'BMIET, Sonipat'], ['Core Stack', 'Next.js, TypeScript, Python'], ['Code', 'GitHub Repositories']],
+      about: 'Most of my hands-on engineering experience comes from replacing repetitive manual tasks\u2014spreadsheet reporting, barcode sheet layout, contract preparation, and site scraping\u2014with reliable internal web tools and CLI scripts.',
+      work: [
+        'Two internship tracks at White Athens and ZenZebra alongside B.Tech Computer Science studies.',
+        'Five documented software builds inspectable directly in the Projects section above.'
+      ],
+      url: 'https://github.com/gautam18032007-sudo',
+      urlLabel: 'View GitHub profile'
+    },
+    {
+      id: 'hireox',
+      kicker: 'Company & Role',
+      title: 'HireOX.AI',
+      sub: 'Frontend Developer \u00b7 2025 \u00b7 Frontend Engineering',
+      photo: 'assets/badges/hireox.png',
+      facts: [['Role', 'Frontend Developer'], ['Year', '2025'], ['Focus', 'Frontend Engineering'], ['Official Site', 'hireox.in']],
+      about: 'AI interview preparation and career tooling platform built around structured mock interview practice, role-tailored prompts, and candidate feedback.',
+      work: [
+        'Implemented responsive frontend components and interactive UI flows for interview product screens.'
+      ],
+      url: 'https://hireox.in/',
+      urlLabel: 'Visit hireox.in'
+    },
+    {
+      id: 'bmiet',
+      kicker: 'College & Degree',
+      title: 'B.M. Institute of Engineering & Technology (BMIET)',
+      sub: 'B.Tech, Computer Science & Engineering \u00b7 2024 \u2013 2028',
+      photo: 'assets/badges/bmiet.png',
+      facts: [['Program', 'B.Tech CSE'], ['Duration', '2024 \u2013 2028'], ['Affiliation', 'GGSIPU, Delhi (AICTE Approved)'], ['Campus', 'Sonipat, Haryana (Delhi-NCR)']],
+      about: 'Established in 1999, Bhagwan Mahaveer Institute of Engineering & Technology (BMIET) is an AICTE-approved engineering institute in Sonipat affiliated with Guru Gobind Singh Indraprastha University (GGSIPU), Delhi.',
+      work: [
+        'Pursuing B.Tech in Computer Science & Engineering across computing labs and technical curriculum.',
+        'Campus academic alliances include AWS Educate, IBM SkillBuild, and Dell EMC alongside practical software internships.'
+      ],
+      url: 'https://bmiet.in',
+      urlLabel: 'Visit bmiet.in'
+    },
+    {
+      id: 'certificates',
+      kicker: 'Credentials',
+      title: 'Internship Certificates',
+      sub: 'Verification Queue',
+      photo: 'assets/badges/certificates.png',
+      contain: true,
+      facts: [['Status', 'Pending repository upload'], ['Internships', 'White Athens, ZenZebra'], ['Format', 'PDF Documents'], ['Verification', 'LinkedIn Profile']],
+      about: 'Certificate documents will be linked here directly once verified files are added to the repository.',
+      work: [
+        'Full role timelines and profile credentials remain up to date on LinkedIn and available upon email request.'
+      ],
+      url: 'https://www.linkedin.com/in/gautam-sharma-188516330',
+      urlLabel: 'View LinkedIn profile'
+    }
+  ];
+
+  const expModal = $('#exp-modal');
+  const expOverlay = $('#exp-overlay');
+  let expCur = -1;
+  let expLastFocus = null;
+
+  function renderExpModal(i) {
+    const item = EXP_DATA[i];
+    if (!item || !expModal) return;
+    expCur = i;
+
+    const av = $('#em-avatar');
+    if (av) {
+      av.classList.toggle('badge-contain', !!item.contain);
+      av.innerHTML = item.photo
+        ? `<img src="${item.photo}" width="120" height="120" alt="${item.title}">`
+        : `<span>${item.crest || 'ID'}</span>`;
+    }
+    $('#em-kicker').textContent = item.kicker;
+    $('#em-title').textContent = item.title;
+    $('#em-sub').textContent = item.sub;
+
+    $('#em-body').innerHTML = [
+      `<dl class="em-facts">${item.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+      `<div class="em-sec"><h4>Overview</h4><p>${item.about}</p></div>`,
+      `<div class="em-sec"><h4>Work &amp; Highlights</h4><ul>${item.work.map((w) => `<li>${w}</li>`).join('')}</ul></div>`
+    ].join('');
+
+    const visitBtn = $('#em-visit');
+    if (visitBtn) {
+      if (item.url) {
+        visitBtn.hidden = false;
+        visitBtn.href = item.url;
+        $('#em-visit-label').textContent = item.urlLabel;
+      } else {
+        visitBtn.hidden = true;
+      }
+    }
+    $('#em-body').scrollTop = 0;
+  }
+
+  function openExpModal(id) {
+    const i = EXP_DATA.findIndex((x) => x.id === id);
+    if (i < 0 || !expModal || !expOverlay) return;
+    const wasOpen = expModal.classList.contains('open');
+    renderExpModal(i);
+    if (!wasOpen) {
+      expLastFocus = document.activeElement;
+      expOverlay.hidden = false;
+      requestAnimationFrame(() => expOverlay.classList.add('show'));
+      expModal.classList.add('open');
+      expModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lock');
+      if (lenis) lenis.stop();
+      setTimeout(() => { const c = $('#em-close'); if (c) c.focus(); }, 50);
+    }
+  }
+
+  function closeExpModal() {
+    if (!expModal || !expModal.classList.contains('open')) return;
+    expModal.classList.remove('open');
+    expModal.setAttribute('aria-hidden', 'true');
+    if (expOverlay) {
+      expOverlay.classList.remove('show');
+      setTimeout(() => { expOverlay.hidden = true; }, 320);
+    }
+    document.body.classList.remove('lock');
+    if (lenis) lenis.start();
+    if (expLastFocus && typeof expLastFocus.focus === 'function') expLastFocus.focus();
+  }
+
+  $$('[data-exp]').forEach((btn) => btn.addEventListener('click', () => openExpModal(btn.dataset.exp)));
+  if ($('#em-close')) $('#em-close').addEventListener('click', closeExpModal);
+  if (expOverlay) expOverlay.addEventListener('click', closeExpModal);
+  if ($('#em-prev')) $('#em-prev').addEventListener('click', () => renderExpModal((expCur - 1 + EXP_DATA.length) % EXP_DATA.length));
+  if ($('#em-next')) $('#em-next').addEventListener('click', () => renderExpModal((expCur + 1) % EXP_DATA.length));
+
   document.addEventListener('keydown', (e) => {
-    if (!drawer.classList.contains('open')) return;
+    if (expModal && expModal.classList.contains('open')) {
+      if (e.key === 'Escape') closeExpModal();
+      else if (e.key === 'ArrowRight') renderExpModal((expCur + 1) % EXP_DATA.length);
+      else if (e.key === 'ArrowLeft') renderExpModal((expCur - 1 + EXP_DATA.length) % EXP_DATA.length);
+      else if (e.key === 'Tab') {
+        const f = $$('button:not([hidden]), a[href]:not([hidden])', expModal).filter((el) => !el.disabled && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+
+    if (!drawer.classList.contains('open')) {
+      const workBox = $('#work').getBoundingClientRect();
+      const inWork = $('#work').contains(document.activeElement) || (workBox.top <= 120 && workBox.bottom >= window.innerHeight * 0.5);
+      if (inWork) {
+        if (e.key === 'ArrowRight') jumpToProject((sel + 1) % PROJECTS.length);
+        else if (e.key === 'ArrowLeft') jumpToProject((sel - 1 + PROJECTS.length) % PROJECTS.length);
+      }
+      return;
+    }
     if (e.key === 'Escape') closeDrawer();
     else if (e.key === 'ArrowRight' && slides.length > 1) { slide = (slide + 1) % slides.length; renderStage(); }
     else if (e.key === 'ArrowLeft' && slides.length > 1) { slide = (slide - 1 + slides.length) % slides.length; renderStage(); }
@@ -213,6 +661,7 @@
   const fromHash = () => { const m = location.hash.match(/^#work\/([\w-]+)/); if (m) openProject(m[1], false); };
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  selectCard(0);
 
   /* ---------- nav shadow & active link ---------- */
   const nav = $('#nav');
@@ -227,37 +676,34 @@
   };
   window.addEventListener('scroll', mark, { passive: true }); mark();
 
-  /* ---------- mouse pointer ring + magnetic controls ---------- */
-  const ring = $('#cursor');
-  if (ring && !RM && FINE) {
-    const dot = $('span', ring);
-    let x = -100, y = -100, cx = x, cy = y, cursorRaf = null;
-    window.addEventListener('mousemove', (e) => {
-      x = e.clientX; y = e.clientY; ring.classList.add('on');
-      const t = e.target.closest ? e.target : document.body;
-      const onShot = t.closest('.shot');
-      const onLink = t.closest('a, button, .copy');
-      ring.classList.toggle('view', !!onShot);
-      ring.classList.toggle('link', !!onLink && !onShot);
-      dot.textContent = onShot ? 'View' : '';
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => ring.classList.remove('on'));
-
-    const loop = () => {
-      if (document.hidden) { cursorRaf = null; return; }
-      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-      ring.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
-      cursorRaf = requestAnimationFrame(loop);
-    };
-    const startCursor = () => { if (!cursorRaf && !document.hidden) cursorRaf = requestAnimationFrame(loop); };
-    startCursor();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) startCursor(); });
-
-    document.addEventListener('click', (e) => {
-      const shot = e.target.closest && e.target.closest('.shot');
-      if (shot) { const b = shot.closest('.pcard').querySelector('[data-open]'); if (b) b.click(); }
+  /* ---------- paw click ring effect (1st image on non-opening areas) + magnetic controls ---------- */
+  if (!RM) {
+    ['assets/cursor/paw-ring-dark.png', 'assets/cursor/paw-ring-light.png', 'assets/cursor/paw-arrow.png'].forEach((src) => {
+      const preload = new Image();
+      preload.src = src;
     });
 
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || (!e.clientX && !e.clientY)) return;
+      const t = e.target.closest ? e.target : document.body;
+      const opener = t.closest('a, button, [role="option"], [data-open], [data-exp], [data-nav], .copy, .shot, .fp-peek, .badge-card, input, textarea, select');
+      if (opener) return;
+
+      const fx = document.createElement('span');
+      fx.className = 'paw-click-ring';
+      if (t.closest('.hero, .ticker, .work, .experience, .foot, .exp-modal, .exp-overlay, .overlay')) {
+        fx.classList.add('on-dark');
+      }
+      fx.style.left = `${e.clientX}px`;
+      fx.style.top = `${e.clientY}px`;
+      document.body.appendChild(fx);
+      const cleanup = () => { if (fx.parentNode) fx.remove(); };
+      fx.addEventListener('animationend', cleanup, { once: true });
+      setTimeout(cleanup, 900);
+    }, { passive: true });
+  }
+
+  if (!RM && FINE) {
     $$('.magnetic').forEach((el) => {
       const strength = parseFloat(el.dataset.magnetic || '0.14');
       el.addEventListener('mousemove', (e) => {
@@ -319,17 +765,25 @@
   gsap.to('.hero-bg', { yPercent: 10, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero-text', { y: -56, opacity: 0.12, ease: 'none', scrollTrigger: { trigger: '.hero', start: '52% top', end: 'bottom top', scrub: true } });
 
-  // section titles + red bar draw
+  // work (Projects 1-5) deal cards 1 -> 5 one by one as user scrolls down
+  gsap.from('.work-head > *', { y: 24, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.work-head', start: 'top 86%', once: true } });
+  if ($('#fan') && $('#work-track')) {
+    ScrollTrigger.create({
+      trigger: '#work-track',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+      onUpdate: (self) => applyCardDeals(self.progress)
+    });
+  }
+  if ($('#fpanel')) {
+    gsap.from('#fpanel', { y: 26, opacity: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: '#fpanel', start: 'top 88%', once: true } });
+  }
+
+  // section titles + red bar draw (About, Experience, Contact)
   $$('.sec-title').forEach((t) => {
     gsap.from(t, { y: 30, opacity: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
     gsap.fromTo(t, { '--bar': 0 }, { '--bar': 1, duration: 0.85, delay: 0.2, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
-  });
-
-  // projects: clip-path reveal + text stagger
-  $$('.pcard').forEach((c) => {
-    const shot = $('.shot', c);
-    gsap.fromTo(shot, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: c, start: 'top 82%', once: true } });
-    gsap.from([...$$('.pc-text > *', c), $('figcaption', c)], { y: 24, opacity: 0, duration: 0.75, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: c, start: 'top 78%', once: true } });
   });
 
   // about: scrubbed word-by-word highlight + skill boxes & portrait card
@@ -342,11 +796,13 @@
   gsap.from('.skill-box', { y: 20, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.skill-groups', start: 'top 86%', once: true } });
   gsap.from('.about-card', { y: 24, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '.about-card', start: 'top 84%', once: true } });
 
-  // experience: red timeline draws itself + popping dots + info cards
-  gsap.to('#tl-fill', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#tl', start: 'top 76%', end: 'bottom 62%', scrub: 0.35 } });
-  $$('.tl-dot').forEach((d) => gsap.from(d, { scale: 0, duration: 0.45, ease: 'back.out(2)', scrollTrigger: { trigger: d, start: 'top 80%', once: true } }));
-  gsap.from('.jobs li', { x: -24, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.jobs', start: 'top 82%', once: true } });
-  gsap.from('.info-card', { y: 24, opacity: 0, duration: 0.75, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.exp-cards', start: 'top 84%', once: true } });
+  // experience: fade badges cleanly while preserving continuous CSS lanyard float
+  if ($('.exp-head')) {
+    gsap.from('.exp-head > *', { y: 20, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.exp-head', start: 'top 88%', once: true } });
+  }
+  if ($('#badge-rail')) {
+    gsap.from('#experience .id-badge', { opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#badge-rail', start: 'top 84%', once: true } });
+  }
 
   // contact rows
   gsap.from('.c-list li', { y: 20, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '.c-list', start: 'top 88%', once: true } });

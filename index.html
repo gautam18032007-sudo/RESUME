@@ -15,8 +15,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=10">
+<link rel="stylesheet" href="work-fan.css?v=10">
+<link rel="stylesheet" href="exp-badges.css?v=10">
+<link rel="stylesheet" href="paw-cursor.css?v=10">
 </head>
 <body>
 <!--
@@ -75,84 +78,133 @@
   </div>
 </div>
 
-<!-- WORK -->
+<!-- WORK (ONLY PROJECTS 1-5: HIREGRAM-MATCHED FAN + SCROLL + DETAIL CARD IN PALETTE) -->
 <section class="sec work" id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker">01 / Selected work</p>
-        <h2 class="sec-title">Projects</h2>
+  <div class="work-track" id="work-track">
+    <div class="work-sticky">
+      <canvas class="work-stipple" id="work-stipple" aria-hidden="true"></canvas>
+      <div class="wrap work-wrap">
+        <div class="work-head">
+          <h2 class="work-title">Five real builds made to <em>replace the manual work.</em></h2>
+        </div>
+
+        <div class="work-stage">
+          <div class="deck-area">
+            <div class="fan" id="fan" role="listbox" aria-label="Projects 1 to 5">
+
+              <button type="button" class="fcard on" data-slug="zenzebra-sales-crm" role="option" aria-selected="true">
+                <span class="fc-top">
+                  <strong class="fc-title">ZenZebra CRM</strong>
+                  <span class="fc-desc">Multi-store sales metrics ingested from Excel uploads and Odoo into Neon Postgres.</span>
+                </span>
+                <span class="fc-meta">NEXT.JS &middot; POSTGRES</span>
+                <svg class="fc-wm" viewBox="0 0 80 80" width="84" height="84" fill="none" aria-hidden="true">
+                  <rect x="10" y="14" width="60" height="52" rx="8" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M22 48V36M35 48V28M48 48V38M61 48V24" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+              </button>
+
+              <button type="button" class="fcard" data-slug="contract-generator" role="option" aria-selected="false">
+                <span class="fc-top">
+                  <strong class="fc-title">Contract Tool</strong>
+                  <span class="fc-desc">Reads client rows from Google Sheets, fills templates and logs numbered PDFs.</span>
+                </span>
+                <span class="fc-meta">NEXT.JS &middot; SHEETS</span>
+                <svg class="fc-wm" viewBox="0 0 80 80" width="84" height="84" fill="none" aria-hidden="true">
+                  <path d="M20 12h28l14 14v42H20V12Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                  <path d="M48 12v14h14M28 38h24M28 48h16" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+              </button>
+
+              <button type="button" class="fcard" data-slug="zz-barcode" role="option" aria-selected="false">
+                <span class="fc-top">
+                  <strong class="fc-title">ZZ Barcode</strong>
+                  <span class="fc-desc">Generates calibrated A4 barcode label sheets from Excel spreadsheets or Odoo.</span>
+                </span>
+                <span class="fc-meta">NEXT.JS &middot; ODOO</span>
+                <svg class="fc-wm" viewBox="0 0 80 80" width="84" height="84" fill="none" aria-hidden="true">
+                  <rect x="10" y="18" width="60" height="44" rx="6" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M20 30v20M26 30v20M31 30v20M39 30v20M44 30v20M51 30v20M58 30v20" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+              </button>
+
+              <button type="button" class="fcard" data-slug="website-contact-scraper" role="option" aria-selected="false">
+                <span class="fc-top">
+                  <strong class="fc-title">Contact Scraper</strong>
+                  <span class="fc-desc">Extracts public company contacts across sites into PostgreSQL and Excel files.</span>
+                </span>
+                <span class="fc-meta">PYTHON &middot; SQL</span>
+                <svg class="fc-wm" viewBox="0 0 80 80" width="84" height="84" fill="none" aria-hidden="true">
+                  <circle cx="40" cy="40" r="24" stroke="currentColor" stroke-width="1.35"/>
+                  <ellipse cx="40" cy="40" rx="11" ry="24" stroke="currentColor" stroke-width="1.35"/>
+                  <path d="M16 40h48" stroke="currentColor" stroke-width="1.35"/>
+                </svg>
+              </button>
+
+              <button type="button" class="fcard" data-slug="folder-inventory-scanner" role="option" aria-selected="false">
+                <span class="fc-top">
+                  <strong class="fc-title">Folder Scanner</strong>
+                  <span class="fc-desc">Walks directories and zip files with filters to output clean CSV manifests.</span>
+                </span>
+                <span class="fc-meta">PYTHON &middot; CLI</span>
+                <svg class="fc-wm" viewBox="0 0 80 80" width="84" height="84" fill="none" aria-hidden="true">
+                  <path d="M12 22h22l6 8h28v30H12V22Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                  <path d="M24 44h32M24 52h20" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                </svg>
+              </button>
+
+            </div>
+          </div>
+
+          <article class="fpanel" id="fpanel" aria-live="polite">
+            <svg class="fp-wm" id="fp-wm" viewBox="0 0 80 80" width="114" height="114" fill="none" aria-hidden="true">
+              <rect x="10" y="14" width="60" height="52" rx="8" stroke="currentColor" stroke-width="1.35"/>
+              <path d="M22 48V36M35 48V28M48 48V38M61 48V24" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+            </svg>
+
+            <div class="fp-head">
+              <p class="fp-kicker" id="fp-kicker">Project 01 &middot; CRM Dashboard</p>
+              <button type="button" class="fp-close-icon" id="fp-expand" aria-label="Open case study drawer">&times;</button>
+            </div>
+
+            <div class="fp-swap" id="fp-swap">
+              <h3 class="fp-title" id="fp-title">ZenZebra Sales CRM</h3>
+              <div class="fp-lines" id="fp-lines">
+                <p>Ingests daily store sales from Excel workbooks and Odoo sync.</p>
+                <p>Writes reconciled metrics into a Neon Postgres database.</p>
+                <p>Exposes protected audit pages to match source totals.</p>
+              </div>
+
+              <div class="fp-quote">
+                <span class="fp-quote-label" id="fp-stack-label">Built with Next.js &amp; Postgres</span>
+                <p id="fp-stack">&ldquo;Reconciles store sales totals across Excel uploads and Odoo webhooks.&rdquo;</p>
+              </div>
+
+              <button type="button" class="fp-peek shot" id="fp-shot-btn" aria-label="Open full screenshot gallery">
+                <img id="fp-img" src="assets/projects/zenzebra-sales-crm/cover.webp" width="1600" height="1000" alt="ZenZebra Sales CRM screenshot" loading="lazy" decoding="async">
+              </button>
+            </div>
+
+            <div class="fp-actions">
+              <p class="fp-helper" id="fp-cap">Nothing hidden: inspect the live login screen inside.</p>
+              <button type="button" class="fp-cta" id="fp-open" data-slug="zenzebra-sales-crm">
+                <span>Inspect screenshots</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <div class="fp-foot-row">
+                <p class="fp-sub">01 of 05 &middot; case study &amp; gallery</p>
+                <div class="fp-dots" id="fp-pips" aria-label="Jump to project 1 to 5">
+                  <button type="button" class="on" data-pip="0" aria-label="Project 1"></button>
+                  <button type="button" data-pip="1" aria-label="Project 2"></button>
+                  <button type="button" data-pip="2" aria-label="Project 3"></button>
+                  <button type="button" data-pip="3" aria-label="Project 4"></button>
+                  <button type="button" data-pip="4" aria-label="Project 5"></button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-      <p class="sec-sub">Real screenshots from the apps running locally, plus case-study notes for each system.</p>
-    </div>
-
-    <div class="stack" id="stack">
-
-    <article class="pcard" data-slug="zenzebra-sales-crm">
-      <figure class="pc-img">
-        <div class="shot"><img src="assets/projects/zenzebra-sales-crm/cover.webp" width="1600" height="1000" alt="Sign-in screen of the ZenZebra Sales CRM" loading="lazy" decoding="async"></div>
-        <figcaption>The app needs a login, so this is the sign-in page.</figcaption>
-      </figure>
-      <div class="pc-text">
-        <h3>ZenZebra Sales CRM</h3>
-        <p class="pc-d">A sales dashboard for ZenZebra&rsquo;s stores. Data comes in from Excel files and from Odoo, goes into a Postgres database, and there are audit pages to check that the totals match.</p>
-        <ul class="pc-tags" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Neon Postgres</li><li>Odoo</li></ul>
-        <button class="more magnetic" data-magnetic="0.14" data-open="zenzebra-sales-crm">More about this &rarr;</button>
-      </div>
-    </article>
-
-    <article class="pcard" data-slug="contract-generator">
-      <figure class="pc-img">
-        <div class="shot"><img src="assets/projects/contract-generator/cover.webp" width="1600" height="1000" alt="Proforma invoice screen of the Contract Generator" loading="lazy" decoding="async"></div>
-        <figcaption>Proforma invoice page.</figcaption>
-      </figure>
-      <div class="pc-text">
-        <h3>Contract Generator</h3>
-        <p class="pc-d">An internal tool that makes contracts and documents. It reads details from Google Sheets, fills Word templates, makes the PDF and keeps a numbered history.</p>
-        <ul class="pc-tags" aria-label="Stack"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind</li></ul>
-        <button class="more magnetic" data-magnetic="0.14" data-open="contract-generator">More about this &rarr;</button>
-      </div>
-    </article>
-
-    <article class="pcard" data-slug="zz-barcode">
-      <figure class="pc-img">
-        <div class="shot"><img src="assets/projects/zz-barcode/cover.webp" width="1600" height="1000" alt="Barcode label editor with fifteen sample product labels on an A4 sheet" loading="lazy" decoding="async"></div>
-        <figcaption>Label editor with some sample products.</figcaption>
-      </figure>
-      <div class="pc-text">
-        <h3>ZZ Barcode</h3>
-        <p class="pc-d">Make an A4 sheet of barcode labels in the browser. Add products by hand, from Excel or from Odoo, then print it on a normal printer.</p>
-        <ul class="pc-tags" aria-label="Stack"><li>Next.js 16</li><li>jsbarcode</li><li>next-intl</li><li>Odoo</li></ul>
-        <button class="more magnetic" data-magnetic="0.14" data-open="zz-barcode">More about this &rarr;</button>
-      </div>
-    </article>
-
-    <article class="pcard" data-slug="website-contact-scraper">
-      <figure class="pc-img">
-        <div class="shot"><img class="fit" src="assets/projects/website-contact-scraper/cover.webp" width="1600" height="1000" alt="Terminal output of a scraper run: five pages scraped and one hundred records saved" loading="lazy" decoding="async"></div>
-        <figcaption>A run in the terminal.</figcaption>
-      </figure>
-      <div class="pc-text">
-        <h3>Contact Scraper</h3>
-        <p class="pc-d">A Python script for the Athens task. Give it websites, and it collects contact details and saves them to PostgreSQL and an Excel file.</p>
-        <ul class="pc-tags" aria-label="Stack"><li>Python</li><li>BeautifulSoup</li><li>pandas</li><li>PostgreSQL</li></ul>
-        <button class="more magnetic" data-magnetic="0.14" data-open="website-contact-scraper">More about this &rarr;</button>
-      </div>
-    </article>
-
-    <article class="pcard" data-slug="folder-inventory-scanner">
-      <figure class="pc-img">
-        <div class="shot"><img class="fit" src="assets/projects/folder-inventory-scanner/cover.webp" width="1600" height="1000" alt="Terminal output of the folder scanner summarising seven files by folder, category and extension" loading="lazy" decoding="async"></div>
-        <figcaption>Output from the sample files in the repo.</figcaption>
-      </figure>
-      <div class="pc-text">
-        <h3>Folder Scanner</h3>
-        <p class="pc-d">Scans a folder or a zip file and lists every file. You can filter by type and size. It writes a CSV, a text report and a log.</p>
-        <ul class="pc-tags" aria-label="Stack"><li>Python</li><li>Standard library</li><li>Tkinter</li></ul>
-        <button class="more magnetic" data-magnetic="0.14" data-open="folder-inventory-scanner">More about this &rarr;</button>
-      </div>
-    </article>
-
     </div>
   </div>
 </section>
@@ -223,65 +275,162 @@
   </div>
 </section>
 
-<!-- EXPERIENCE -->
+<!-- EXPERIENCE (HIREGRAM-MATCHED HANGING LANYARD BADGES IN STRICT PALETTE) -->
 <section class="sec experience" id="experience">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker">03 / Timeline</p>
-        <h2 class="sec-title">Experience</h2>
-      </div>
-      <p class="sec-sub">Internships, developer work, and academic timeline.</p>
+  <div class="exp-inner">
+    <header class="exp-head">
+      <p class="exp-kicker">03 / Timeline</p>
+      <h2 class="exp-title">Places where I shipped <em>and earned the badge.</em></h2>
+    </header>
+
+    <div class="badge-rail" id="badge-rail" role="list" aria-label="Experience, Education, and Certificates">
+
+      <article class="id-badge" role="listitem">
+        <div class="lanyard" aria-hidden="true"><span>WHITE ATHENS</span></div>
+        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+        <button type="button" class="badge-card" data-exp="white-athens" aria-label="View White Athens company and internship details">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <div class="badge-avatar">
+            <img src="assets/badges/white-athens.png" width="192" height="192" alt="White Athens logo" loading="lazy" decoding="async">
+          </div>
+          <h3 class="badge-name">AI Intern <i class="badge-chip">AI</i></h3>
+          <p class="badge-role">1 June &ndash; 31 July 2026 &middot; Remote</p>
+          <p class="badge-note">Worked on Artificial Intelligence, Generative AI, and Intelligent Automation tasks, including Python scraping and file utility scripts.</p>
+          <div class="badge-org">
+            <span class="org-mark org-img"><img src="assets/badges/white-athens.png" width="20" height="20" alt="" loading="lazy"></span>
+            <span>White Athens</span>
+          </div>
+          <span class="badge-hint" aria-hidden="true">Click for company &amp; site &rarr;</span>
+        </button>
+      </article>
+
+      <!-- TO CONFIRM: ZenZebra internship year -->
+      <article class="id-badge" role="listitem">
+        <div class="lanyard" aria-hidden="true"><span>ZENZEBRA</span></div>
+        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+        <button type="button" class="badge-card" data-exp="zenzebra" aria-label="View ZenZebra company and internship details">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <div class="badge-avatar">
+            <img src="assets/badges/zenzebra.png" width="256" height="256" alt="ZenZebra logo" loading="lazy" decoding="async">
+          </div>
+          <h3 class="badge-name">AI Intern <i class="badge-chip">ZZ</i></h3>
+          <p class="badge-role">29 June &ndash; 1 October &middot; Okhla, New Delhi</p>
+          <p class="badge-note">Contributed to internal automation workflows, barcode tooling, document generation, and dashboard work.</p>
+          <div class="badge-org">
+            <span class="org-mark org-img"><img src="assets/badges/zenzebra.png" width="20" height="20" alt="" loading="lazy"></span>
+            <span>ZenZebra</span>
+          </div>
+          <span class="badge-hint" aria-hidden="true">Click for company &amp; site &rarr;</span>
+        </button>
+      </article>
+
+      <article class="id-badge id-badge--quote" role="listitem">
+        <div class="lanyard" aria-hidden="true"><span>GAUTAM &middot; DEV</span></div>
+        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+        <button type="button" class="badge-card" data-exp="overview" aria-label="View Gautam Sharma experience overview">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <div class="badge-avatar badge-avatar--sm badge-photo">
+            <img src="assets/portrait.webp" width="960" height="1280" alt="Gautam Sharma" loading="lazy" decoding="async">
+          </div>
+          <blockquote class="badge-quote">
+            &ldquo;Most of my hands-on engineering experience comes from replacing repetitive manual tasks with reliable internal web tools and CLI scripts.&rdquo;
+          </blockquote>
+          <div class="badge-quote-foot">
+            <p class="badge-qname">Gautam Sharma <i class="badge-chip">DEV</i></p>
+            <p class="badge-qrole">Full-Stack &amp; AI Automation Builder</p>
+          </div>
+          <span class="badge-hint" aria-hidden="true">Click for overview &rarr;</span>
+        </button>
+      </article>
+
+      <!-- TO CONFIRM: HireOX.AI current status -->
+      <article class="id-badge" role="listitem">
+        <div class="lanyard" aria-hidden="true"><span>HIREOX.AI</span></div>
+        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+        <button type="button" class="badge-card" data-exp="hireox" aria-label="View HireOX.AI experience details">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <div class="badge-avatar">
+            <img src="assets/badges/hireox.png" width="192" height="192" alt="HireOX.AI logo" loading="lazy" decoding="async">
+          </div>
+          <h3 class="badge-name">Frontend Developer <i class="badge-chip">FE</i></h3>
+          <p class="badge-role">2025 &middot; Frontend Engineering</p>
+          <p class="badge-note">Worked on frontend interface engineering for product workflows and responsive UI components.</p>
+          <div class="badge-org">
+            <span class="org-mark org-img"><img src="assets/badges/hireox.png" width="20" height="20" alt="" loading="lazy"></span>
+            <span>HireOX.AI</span>
+          </div>
+          <span class="badge-hint" aria-hidden="true">Click for company &amp; site &rarr;</span>
+        </button>
+      </article>
+
+      <article class="id-badge" role="listitem">
+        <div class="lanyard" aria-hidden="true"><span>BMIET &middot; CSE</span></div>
+        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+        <button type="button" class="badge-card" data-exp="bmiet" aria-label="View B.M. Institute of Engineering and Technology details">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <div class="badge-avatar">
+            <img src="assets/badges/bmiet.png" width="192" height="192" alt="BMIET Sonipat crest" loading="lazy" decoding="async">
+          </div>
+          <h3 class="badge-name">B.Tech, CSE <i class="badge-chip">EDU</i></h3>
+          <p class="badge-role">2024 &ndash; 2028</p>
+          <p class="badge-note">B.Tech in Computer Science &amp; Engineering at B.M. Institute of Engineering &amp; Technology, Sonipat.</p>
+          <div class="badge-org">
+            <span class="org-mark org-img"><img src="assets/badges/bmiet.png" width="20" height="20" alt="" loading="lazy"></span>
+            <span>BMIET, Sonipat</span>
+          </div>
+          <span class="badge-hint" aria-hidden="true">Click for college &amp; site &rarr;</span>
+        </button>
+      </article>
+
+      <!-- TO CONFIRM: internship certificate files -->
+      <article class="id-badge" role="listitem">
+        <div class="lanyard" aria-hidden="true"><span>CREDENTIALS</span></div>
+        <div class="lanyard-clip" aria-hidden="true"><span></span></div>
+        <button type="button" class="badge-card" data-exp="certificates" aria-label="View internship certificates details">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <div class="badge-avatar badge-contain">
+            <img src="assets/badges/certificates.png" width="192" height="192" alt="Certificate ribbon icon" loading="lazy" decoding="async">
+          </div>
+          <h3 class="badge-name">Certificates <i class="badge-chip">DOC</i></h3>
+          <p class="badge-role">Internship Certificates</p>
+          <p class="badge-note">Certificate documents will be linked here once files are added to the repository.</p>
+          <div class="badge-org">
+            <span class="org-mark org-img"><img src="assets/badges/certificates.png" width="20" height="20" alt="" loading="lazy"></span>
+            <span>Verification Queue</span>
+          </div>
+          <span class="badge-hint" aria-hidden="true">Click for status &rarr;</span>
+        </button>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Interactive Organization / College Detail Modal -->
+  <div class="exp-overlay" id="exp-overlay" hidden></div>
+  <div class="exp-modal" id="exp-modal" role="dialog" aria-modal="true" aria-labelledby="em-title" aria-hidden="true" data-lenis-prevent>
+    <div class="em-top">
+      <p class="em-kicker" id="em-kicker">COMPANY DETAILS</p>
+      <button type="button" class="em-close" id="em-close" aria-label="Close details">&times;</button>
     </div>
 
-    <div class="exp-layout">
-      <div class="tl-wrap" id="tl">
-        <span class="tl-rail" aria-hidden="true"><span class="tl-fill" id="tl-fill"></span></span>
-        <ul class="jobs">
-          <li class="job-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <span class="when">1 June &ndash; 31 July 2026</span>
-            <div>
-              <h3>AI Intern &mdash; White Athens</h3>
-              <p class="job-meta">Remote</p>
-              <p class="job-desc">Worked on Artificial Intelligence, Generative AI, and Intelligent Automation tasks, including Python scraping and file utility scripts.</p>
-            </div>
-          </li>
-          <!-- TO CONFIRM: ZenZebra internship year -->
-          <li class="job-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <span class="when">29 June &ndash; 1 October</span>
-            <div>
-              <h3>AI Intern &mdash; ZenZebra</h3>
-              <p class="job-meta">Okhla, New Delhi</p>
-              <p class="job-desc">Contributed to internal automation workflows, barcode tooling, document generation, and dashboard work.</p>
-            </div>
-          </li>
-          <!-- TO CONFIRM: HireOX.AI current status -->
-          <li class="job-item">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <span class="when">2025</span>
-            <div>
-              <h3>Frontend Developer &mdash; HireOX.AI</h3>
-              <p class="job-meta">Frontend Engineering</p>
-            </div>
-          </li>
-        </ul>
+    <div class="em-head">
+      <div class="em-avatar" id="em-avatar"><span>ZZ</span></div>
+      <div>
+        <h3 class="em-title" id="em-title">ZenZebra</h3>
+        <p class="em-sub" id="em-sub">AI Intern &middot; 29 June &ndash; 1 October &middot; Okhla, New Delhi</p>
       </div>
+    </div>
 
-      <div class="exp-cards">
-        <div class="info-card">
-          <p class="card-kicker">Education</p>
-          <h3>B.Tech, Computer Science &amp; Engineering</h3>
-          <p class="card-sub">B.M. Institute of Engineering &amp; Technology, Sonipat</p>
-          <p class="card-years">2024 &ndash; 2028</p>
-        </div>
-        <!-- TO CONFIRM: internship certificate files -->
-        <div class="info-card">
-          <p class="card-kicker">Certificates</p>
-          <h3>Internship Certificates</h3>
-          <p class="card-sub">Certificate documents will be linked here once files are added to the repository.</p>
-        </div>
+    <div class="em-body" id="em-body"></div>
+
+    <div class="em-foot">
+      <a class="em-visit" id="em-visit" href="https://www.zenzebra.in" target="_blank" rel="noopener noreferrer">
+        <span id="em-visit-label">Visit official website</span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>
+      <div class="em-nav">
+        <button type="button" class="em-step" id="em-prev" aria-label="Previous badge">&larr; Prev</button>
+        <button type="button" class="em-step" id="em-next" aria-label="Next badge">Next &rarr;</button>
       </div>
     </div>
   </div>
@@ -362,6 +511,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>

@@ -1,0 +1,650 @@
+/* Scoped solely to #experience: Hiregram hanging lanyard badges in strict Black / #ECD3B5 / #FF1F2D palette */
+#experience.experience{
+  position:relative;
+  background:#000000;
+  color:#ECD3B5;
+  border-top:1px solid rgba(236,211,181,.12);
+  padding:clamp(76px,8vw,112px) 0 clamp(88px,9vw,126px);
+  overflow-x:clip;
+}
+
+#experience::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(65% 48% at 50% 18%,rgba(114,47,55,.16),transparent 72%);
+  pointer-events:none;
+}
+
+#experience .exp-inner{
+  position:relative;
+  z-index:1;
+}
+
+#experience .exp-head{
+  text-align:center;
+  max-width:740px;
+  margin:0 auto -18px;
+  padding:0 20px;
+  position:relative;
+  z-index:1;
+}
+
+#experience .exp-kicker{
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#FF1F2D;
+  margin-bottom:10px;
+}
+
+#experience .exp-title{
+  font-family:"Newsreader",Georgia,serif;
+  font-weight:400;
+  font-size:clamp(2.4rem,4.9vw,4.35rem);
+  line-height:1.02;
+  letter-spacing:-.025em;
+  color:rgba(236,211,181,.88);
+  text-shadow:0 12px 36px rgba(0,0,0,.9);
+}
+
+#experience .exp-title em{
+  display:block;
+  font-style:italic;
+  font-weight:400;
+  color:rgba(236,211,181,.52);
+  margin-top:2px;
+}
+
+#experience .badge-rail{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:clamp(14px,1.6vw,22px);
+  padding:0 clamp(16px,3vw,36px) 20px;
+  max-width:1380px;
+  margin:0 auto;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+#experience .badge-rail::-webkit-scrollbar{display:none}
+
+#experience .id-badge{
+  --tilt:0deg;
+  --mx:50%;
+  --my:20%;
+  position:relative;
+  flex:0 0 202px;
+  width:202px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transform-origin:50% 0%;
+  transform:rotate(var(--tilt));
+  transition:transform .48s cubic-bezier(.22,1,.36,1);
+  animation:lanyardFloat 5.2s ease-in-out infinite;
+  will-change:transform;
+}
+
+#experience .id-badge:nth-child(1){--tilt:-2.2deg;animation-duration:4.8s;animation-delay:-0.5s}
+#experience .id-badge:nth-child(2){--tilt:1.8deg;animation-duration:5.4s;animation-delay:-1.9s}
+#experience .id-badge:nth-child(3){--tilt:-1.1deg;animation-duration:5.0s;animation-delay:-3.1s}
+#experience .id-badge:nth-child(4){--tilt:2.1deg;animation-duration:5.7s;animation-delay:-1.2s}
+#experience .id-badge:nth-child(5){--tilt:-1.9deg;animation-duration:4.9s;animation-delay:-2.7s}
+#experience .id-badge:nth-child(6){--tilt:1.6deg;animation-duration:5.5s;animation-delay:-0.8s}
+
+@keyframes lanyardFloat{
+  0%,100%{
+    transform:translate3d(0,0px,0) rotate(calc(var(--tilt) - 1.2deg));
+  }
+  50%{
+    transform:translate3d(0,-11px,0) rotate(calc(var(--tilt) + 1.3deg));
+  }
+}
+
+#experience .id-badge:hover,
+#experience .id-badge:focus-within{
+  animation-play-state:paused;
+  transform:translate3d(0,-14px,0) rotate(0deg);
+  z-index:8;
+}
+
+/* Woven Lanyard Ribbon */
+#experience .lanyard{
+  width:15px;
+  height:92px;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(236,211,181,.12) 45%,
+    rgba(236,211,181,.48) 88%,
+    rgba(236,211,181,.85) 100%
+  );
+  border-left:1px solid rgba(236,211,181,.18);
+  border-right:1px solid rgba(236,211,181,.18);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom:8px;
+  overflow:hidden;
+}
+
+#experience .lanyard span{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-size:7px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:rgba(0,0,0,.78);
+  white-space:nowrap;
+  user-select:none;
+}
+
+/* Metallic Lanyard Clasp */
+#experience .lanyard-clip{
+  width:19px;
+  height:14px;
+  border-radius:3px 3px 2px 2px;
+  background:linear-gradient(180deg,#ECD3B5 0%,#8d7860 55%,#3b3228 100%);
+  border:1px solid rgba(236,211,181,.65);
+  box-shadow:0 3px 8px rgba(0,0,0,.85);
+  display:grid;
+  place-items:center;
+  margin-bottom:-4px;
+  position:relative;
+  z-index:4;
+  transition:border-color .3s ease;
+}
+
+#experience .lanyard-clip span{
+  width:7px;
+  height:3px;
+  border-radius:2px;
+  background:#09090b;
+}
+
+#experience .id-badge:hover .lanyard-clip{
+  border-color:#FF1F2D;
+}
+
+/* Obsidian Glass Badge Card (Clickable Button) */
+#experience .badge-card{
+  position:relative;
+  width:100%;
+  min-height:316px;
+  padding:22px 16px 16px;
+  border-radius:14px;
+  border:0;
+  cursor:pointer;
+  background:radial-gradient(ellipse at 50% 0%,rgba(236,211,181,.1),rgba(17,16,18,.98) 46%,#09090b 100%);
+  box-shadow:0 26px 56px rgba(0,0,0,.92);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+#experience .badge-hint{
+  margin-top:8px;
+  font-size:10.5px;
+  font-weight:500;
+  color:rgba(236,211,181,.4);
+  transition:color .25s ease,transform .25s ease;
+}
+
+#experience .id-badge:hover .badge-hint,
+#experience .id-badge:focus-within .badge-hint{
+  color:#FF4D55;
+  transform:translateY(-1px);
+}
+
+#experience .badge-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:1px;
+  border-radius:inherit;
+  background:linear-gradient(145deg,rgba(236,211,181,.24),rgba(236,211,181,.06) 48%,rgba(236,211,181,.03));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+
+#experience .id-badge:hover .badge-card::before{
+  background:linear-gradient(145deg,rgba(255,31,45,.72),rgba(236,211,181,.25) 45%,rgba(236,211,181,.05));
+}
+
+#experience .badge-slot{
+  width:24px;
+  height:5px;
+  border-radius:99px;
+  background:#000000;
+  border:1px solid rgba(236,211,181,.18);
+  margin-bottom:14px;
+}
+
+#experience .badge-avatar{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  margin-bottom:14px;
+  overflow:hidden;
+  border:1.5px solid rgba(236,211,181,.28);
+  background:#0a0a0c;
+  flex:none;
+}
+
+#experience .badge-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+#experience .badge-avatar--sm{
+  width:46px;
+  height:46px;
+  margin-bottom:10px;
+}
+
+#experience .badge-contain img{
+  object-fit:contain;
+  padding:6px;
+}
+
+#experience .badge-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 18%;
+}
+
+#experience .badge-crest{
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 30% 30%,rgba(255,31,45,.2),#110f10 72%);
+  border-color:rgba(236,211,181,.22);
+}
+
+#experience .badge-crest span{
+  font-family:"Newsreader",Georgia,serif;
+  font-size:21px;
+  font-weight:500;
+  letter-spacing:.04em;
+  color:#ECD3B5;
+}
+
+#experience .badge-name{
+  font-family:"Newsreader",Georgia,serif;
+  font-weight:400;
+  font-size:18px;
+  line-height:1.2;
+  color:#ECD3B5;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+
+#experience .badge-chip{
+  font-family:"Inter",system-ui,sans-serif;
+  font-style:normal;
+  font-size:8.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  padding:2px 4px;
+  border-radius:3px;
+  background:#FF1F2D;
+  color:#000000;
+  line-height:1;
+}
+
+#experience .badge-role{
+  margin-top:4px;
+  font-size:11px;
+  line-height:1.35;
+  color:rgba(236,211,181,.52);
+}
+
+#experience .badge-note{
+  margin-top:10px;
+  font-size:11.5px;
+  line-height:1.42;
+  color:rgba(236,211,181,.66);
+}
+
+#experience .badge-org{
+  margin-top:auto;
+  padding-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  font-weight:500;
+  color:#ECD3B5;
+}
+
+#experience .org-mark{
+  width:20px;
+  height:20px;
+  border-radius:5px;
+  display:grid;
+  place-items:center;
+  font-size:9px;
+  font-weight:700;
+  background:#ECD3B5;
+  color:#000000;
+  overflow:hidden;
+}
+
+#experience .org-mark.org-img{
+  background:#09090b;
+  border:1px solid rgba(236,211,181,.16);
+}
+
+#experience .org-mark.org-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#experience .org-mark.org-red{
+  background:#FF1F2D;
+  color:#000000;
+}
+
+/* Center Quote Badge matching Hiregram center badge */
+#experience .id-badge--quote .badge-card{
+  text-align:left;
+  align-items:flex-start;
+  justify-content:space-between;
+  padding:18px 16px 16px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,31,45,.11),rgba(18,16,17,.98) 44%,#09090b 100%);
+}
+
+#experience .id-badge--quote .badge-slot,
+#experience .id-badge--quote .badge-avatar--sm{
+  align-self:center;
+}
+
+#experience .badge-quote{
+  margin:0;
+  font-family:"Newsreader",Georgia,serif;
+  font-size:15px;
+  line-height:1.45;
+  color:rgba(236,211,181,.9);
+}
+
+#experience .badge-quote-foot{
+  margin-top:auto;
+  padding-top:14px;
+}
+
+#experience .badge-qname{
+  font-size:12.5px;
+  font-weight:600;
+  color:#ECD3B5;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+#experience .badge-qrole{
+  font-size:11px;
+  color:rgba(236,211,181,.52);
+  margin-top:2px;
+}
+
+/* Modal Detail Sheet for Clicked Experience / College Badge */
+.exp-overlay{
+  position:fixed;
+  inset:0;
+  z-index:190;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  opacity:0;
+  transition:opacity .3s ease;
+}
+.exp-overlay.show{opacity:1}
+
+.exp-modal{
+  position:fixed;
+  left:50%;
+  top:50%;
+  z-index:200;
+  width:min(560px,calc(100vw - 28px));
+  max-height:calc(100svh - 40px);
+  transform:translate(-50%,-46%) scale(.96);
+  opacity:0;
+  pointer-events:none;
+  border-radius:18px;
+  background:radial-gradient(ellipse at 70% 0%,rgba(236,211,181,.15),rgba(114,47,55,.07) 35%,rgba(12,12,14,.99) 70%,#070709 100%);
+  color:#ECD3B5;
+  box-shadow:0 36px 90px rgba(0,0,0,.95);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:opacity .28s ease,transform .35s cubic-bezier(.22,1,.36,1);
+}
+.exp-modal.open{
+  opacity:1;
+  pointer-events:auto;
+  transform:translate(-50%,-50%) scale(1);
+}
+.exp-modal::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:1px;
+  border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,31,45,.55),rgba(236,211,181,.22) 42%,rgba(236,211,181,.06));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+
+.em-top{
+  position:relative;
+  z-index:2;
+  padding:16px 22px 12px;
+  border-bottom:1px solid rgba(236,211,181,.1);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.em-kicker{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#FF4D55;
+}
+.em-close{
+  width:30px;
+  height:30px;
+  border-radius:999px;
+  border:1px solid rgba(236,211,181,.18);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  line-height:1;
+  color:#ECD3B5;
+  transition:border-color .2s ease,color .2s ease;
+}
+.em-close:hover{
+  border-color:#FF1F2D;
+  color:#FF4D55;
+}
+
+.em-head{
+  position:relative;
+  z-index:2;
+  padding:20px 24px 14px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.em-avatar{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  flex:none;
+  overflow:hidden;
+  border:1.5px solid rgba(236,211,181,.32);
+  background:radial-gradient(circle at 30% 30%,rgba(255,31,45,.22),#110f10 72%);
+  display:grid;
+  place-items:center;
+}
+.em-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 18%;
+}
+.em-avatar span{
+  font-family:"Newsreader",Georgia,serif;
+  font-size:20px;
+  font-weight:500;
+  color:#ECD3B5;
+}
+.em-title{
+  font-family:"Newsreader",Georgia,serif;
+  font-size:clamp(24px,3.2vw,30px);
+  font-weight:400;
+  line-height:1.12;
+  color:#ECD3B5;
+}
+.em-sub{
+  margin-top:4px;
+  font-size:12.5px;
+  color:rgba(236,211,181,.58);
+}
+
+.em-body{
+  position:relative;
+  z-index:2;
+  flex:1;
+  overflow-y:auto;
+  padding:4px 24px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.em-sec h4{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(236,211,181,.44);
+  margin:0 0 6px;
+}
+.em-sec p{
+  font-size:13.5px;
+  line-height:1.58;
+  color:rgba(236,211,181,.82);
+}
+.em-sec ul{
+  margin:0;
+  padding-left:18px;
+  list-style:disc;
+  display:grid;
+  gap:6px;
+  font-size:13.5px;
+  line-height:1.54;
+  color:rgba(236,211,181,.8);
+}
+.em-sec li::marker{color:#FF1F2D}
+.em-facts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 14px;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(236,211,181,.12);
+  background:rgba(236,211,181,.04);
+}
+.em-facts dt{
+  font-size:10px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(236,211,181,.42);
+}
+.em-facts dd{
+  margin:2px 0 0;
+  font-size:12.5px;
+  color:#ECD3B5;
+  font-weight:500;
+}
+
+.em-foot{
+  position:relative;
+  z-index:2;
+  padding:14px 24px 20px;
+  border-top:1px solid rgba(236,211,181,.1);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.em-visit{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  border-radius:999px;
+  background:#ECD3B5;
+  color:#000000;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  transition:background .25s ease,transform .25s ease;
+}
+.em-visit:hover{
+  background:#FF1F2D;
+  color:#000000;
+  transform:translateY(-1px);
+}
+.em-visit[hidden]{display:none}
+.em-nav{
+  display:inline-flex;
+  gap:8px;
+  margin-left:auto;
+}
+.em-step{
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(236,211,181,.16);
+  font-size:12px;
+  color:rgba(236,211,181,.75);
+  transition:border-color .2s ease,color .2s ease;
+}
+.em-step:hover{
+  border-color:#FF1F2D;
+  color:#ECD3B5;
+}
+
+@media (max-width:600px){
+  .em-facts{grid-template-columns:1fr}
+}
+
+@media (max-width:1280px){
+  #experience .badge-rail{
+    justify-content:flex-start;
+    scroll-snap-type:x proximity;
+  }
+  #experience .id-badge{
+    scroll-snap-align:center;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #experience .id-badge{transform:none!important}
+}
