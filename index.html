@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gautam Sharma | AI Engineer Intern &amp; Full-Stack Developer</title>
-<meta name="description" content="Gautam Sharma is an AI Engineer Intern at ZenZebra and a CSE student in New Delhi. Full-stack apps and automation tools built with Next.js, TypeScript and Python.">
-<meta name="theme-color" content="#000000">
+<title>Gautam Sharma | Full-Stack Developer and AI Engineer Intern</title>
+<meta name="description" content="Gautam Sharma is a CSE student and AI Engineer Intern at ZenZebra in New Delhi. Full-stack web apps and automation tools built with Next.js, TypeScript and Python.">
+<meta name="theme-color" content="#ECD3B5">
 <!-- Before deploying: change og:image to the full https:// URL of assets/og.png -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gautam Sharma | AI Engineer Intern &amp; Full-Stack Developer">
+<meta property="og:title" content="Gautam Sharma | Full-Stack Developer and AI Engineer Intern">
 <meta property="og:description" content="Five projects with real screenshots: a sales CRM, a contract generator, a barcode label editor and two Python tools.">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,218 +24,297 @@
   1. ZenZebra internship year (shown as 29 June - 1 October, no year).
   2. HireOX.AI: current status (shown as "2025" only) and what you did there.
   3. Internship certificate files.
-  4. Your exact role on the CRM and the ZenZebra tools (My Role is hidden until you add it in script.js).
-  5. A real dashboard screenshot for the CRM: save it as assets/projects/zenzebra-sales-crm/shot-1.webp.
-  6. Optional: <body data-status="Open to internships"> shows a small status pill in the hero.
+  4. Your exact role on the CRM and the ZenZebra tools ("My role" stays hidden until you add it in script.js).
+  5. A real dashboard screenshot for the CRM: save it as assets/projects/zenzebra-sales-crm/shot-1.webp and set shots: 1 in script.js.
+  6. Optional: <body data-status="Open to internships"> shows a small status line in the hero.
 -->
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
-  <a class="brand" href="#top" data-nav>Gautam Sharma</a>
+  <a class="brand magnetic" data-magnetic="0.15" href="#top" data-nav>Gautam Sharma</a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
   <nav aria-label="Primary" class="links" id="links">
-    <a href="#about" data-nav class="roll"><span data-t="About">About</span></a>
     <a href="#work" data-nav class="roll"><span data-t="Work">Work</span></a>
+    <a href="#about" data-nav class="roll"><span data-t="About">About</span></a>
     <a href="#experience" data-nav class="roll"><span data-t="Experience">Experience</span></a>
     <a href="#contact" data-nav class="roll"><span data-t="Contact">Contact</span></a>
   </nav>
-  <button class="menu-btn mono" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
 
 <main id="main">
 
 <section class="hero" id="top" aria-label="Introduction">
-  <div class="hero-in wrap">
-    <p class="mono eyebrow">AI Engineer Intern at ZenZebra <i>/</i> New Delhi <span class="status" id="status" hidden></span></p>
-    <h1 class="hero-title" aria-label="Gautam Sharma">
-      <span class="mask"><span class="mi">Gautam</span></span>
-      <span class="mask"><span class="mi">Sharma<b>.</b></span></span>
-    </h1>
-    <p class="hero-lede">I build full-stack web apps and automation tools. Below are five things I&rsquo;ve built, with screenshots of them running.</p>
-    <dl class="glance">
-      <div><dt class="mono">Role</dt><dd>AI Engineer Intern, ZenZebra</dd></div>
-      <div><dt class="mono">Location</dt><dd>New Delhi, India</dd></div>
-      <div><dt class="mono">Education</dt><dd>B.Tech CSE, BMIET, 2024&ndash;2028</dd></div>
-      <div><dt class="mono">Focus</dt><dd>AI workflows and web systems</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn" href="#work" data-nav>See my work <span aria-hidden="true">&darr;</span></a>
-      <a class="btn ghost" id="resume-btn" href="assets/Gautam-Sharma-Resume.pdf" download data-resume-available="false">Download resume</a>
+  <img class="hero-bg" src="assets/portrait.webp" width="960" height="1280" alt="Gautam Sharma standing in a park, looking to the side" decoding="async" fetchpriority="high" onerror="this.hidden=true">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">AI Engineer Intern at ZenZebra <i>/</i> New Delhi <span class="status" id="status" hidden></span></p>
+      <h1>Gautam Sharma</h1>
+      <p class="role">Full-Stack Developer &amp; Automation Builder</p>
+      <p class="lede">I&rsquo;m a B.Tech CSE student at BMIET, Sonipat. At ZenZebra I work on internal tools, mostly in Next.js and TypeScript, and I write Python scripts when a job is about data or files.</p>
+      <dl class="glance" aria-label="Quick overview">
+        <div><dt>Role</dt><dd>AI Engineer Intern, ZenZebra</dd></div>
+        <div><dt>Location</dt><dd>New Delhi, India</dd></div>
+        <div><dt>Education</dt><dd>B.Tech CSE, 2024&ndash;2028</dd></div>
+        <div><dt>Focus</dt><dd>Next.js, Python &amp; Odoo</dd></div>
+      </dl>
+      <p class="cta">
+        <a class="btn magnetic" data-magnetic="0.16" href="#work" data-nav>My projects &darr;</a>
+        <a class="btn line magnetic" data-magnetic="0.16" id="resume-btn" href="assets/Gautam-Sharma-Resume.pdf" download data-resume-available="false">Resume</a>
+      </p>
     </div>
   </div>
-  <p class="scroll-cue mono" aria-hidden="true">Scroll <b>&darr;</b></p>
+  <a class="scroll-hint" href="#work" data-nav aria-label="Scroll to projects"><span>Scroll</span><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2 V36 M3 27 L12 37 L21 27"/></svg></a>
 </section>
 
-<div class="ticker" aria-hidden="true">
+<!-- VELOCITY TICKER -->
+<div class="ticker" id="ticker-wrap" aria-hidden="true">
   <div class="ticker-track" id="ticker">
-    <span>ZenZebra Sales CRM <b>&#10022;</b> Contract Generator <b>&#10022;</b> ZZ Barcode <b>&#10022;</b> Contact Scraper <b>&#10022;</b> Folder Scanner <b>&#10022;</b> </span>
-    <span>ZenZebra Sales CRM <b>&#10022;</b> Contract Generator <b>&#10022;</b> ZZ Barcode <b>&#10022;</b> Contact Scraper <b>&#10022;</b> Folder Scanner <b>&#10022;</b> </span>
+    <span>ZenZebra Sales CRM <b>&bull;</b> Contract Generator <b>&bull;</b> ZZ Barcode <b>&bull;</b> Contact Scraper <b>&bull;</b> Folder Scanner <b>&bull;</b> </span>
+    <span>ZenZebra Sales CRM <b>&bull;</b> Contract Generator <b>&bull;</b> ZZ Barcode <b>&bull;</b> Contact Scraper <b>&bull;</b> Folder Scanner <b>&bull;</b> </span>
   </div>
 </div>
 
-<section class="sec about" id="about">
-  <div class="wrap about-grid">
-    <div>
-      <p class="mono num">01 / About</p>
-      <h2 class="split">A bit about <em>me.</em></h2>
-      <p class="fill" id="fill">I&rsquo;m a Computer Science student in New Delhi, and I&rsquo;m working as an AI Engineer Intern at ZenZebra. Most of what I build is <em class="hl">full-stack</em> web apps in <em class="hl">Next.js</em> and <em class="hl">TypeScript</em>, plus <em class="hl">Python</em> scripts for data work. I like taking a messy manual process, like contracts, labels or sales reports, and turning it into something that runs on its own.</p>
-      <ul class="chips" aria-label="Technologies">
-        <li>Next.js</li><li>React</li><li>TypeScript</li><li>Python</li><li>PostgreSQL</li><li>Odoo</li><li>Tailwind</li><li>pandas</li>
-      </ul>
-    </div>
-    <figure class="portrait" id="portrait-slot" data-portrait-available="false" hidden>
-      <img id="portrait-img" data-src="assets/portrait.webp" alt="Portrait of Gautam Sharma" width="1200" height="1500" decoding="async">
-    </figure>
-  </div>
-</section>
-
-<section class="work" id="work">
-  <div class="work-pin" id="work-pin">
-    <header class="work-head wrap">
+<!-- WORK -->
+<section class="sec work" id="work">
+  <div class="wrap">
+    <div class="sec-head">
       <div>
-        <p class="mono num">02 / Work</p>
-        <h2 class="split">Five projects, <em>real screens.</em></h2>
+        <p class="kicker">01 / Selected work</p>
+        <h2 class="sec-title">Projects</h2>
       </div>
-      <div class="counter" aria-hidden="true"><b id="wc">01</b><span class="mono">/ 05</span></div>
-    </header>
-    <div class="track" id="track">
+      <p class="sec-sub">Real screenshots from the apps running locally, plus case-study notes for each system.</p>
+    </div>
 
-      <article class="panel" data-slug="zenzebra-sales-crm">
-        <div class="p-text">
-          <p class="p-num mono">01</p>
-          <h3>ZenZebra<br>Sales CRM</h3>
-          <p class="tags mono"><span>CRM</span><span>Dashboard</span></p>
-          <p class="p-desc">A sales dashboard for ZenZebra&rsquo;s stores. It syncs data from Odoo into a Postgres database and has audit reports to check the numbers.</p>
-          <p class="p-stack mono">Next.js &middot; TypeScript &middot; Neon Postgres &middot; Odoo</p>
-          <button class="btn sm" data-open="zenzebra-sales-crm">Read more</button>
-        </div>
-        <div class="p-media">
-          <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">dashboard</span></div><img src="assets/projects/zenzebra-sales-crm/cover.webp" width="1600" height="1000" alt="Dashboard screenshot from the ZenZebra Sales CRM repository" loading="lazy" decoding="async"></div>
-          <p class="cap mono">Dashboard screenshot from the ZenZebra Sales CRM repository.</p>
-        </div>
-      </article>
+    <div class="stack" id="stack">
 
-      <article class="panel" data-slug="contract-generator">
-        <div class="p-text">
-          <p class="p-num mono">02</p>
-          <h3>Contract<br>Generator</h3>
-          <p class="tags mono"><span>Automation</span><span>Documents</span></p>
-          <p class="p-desc">An internal ZenZebra tool. It reads details from Google Sheets, fills DOCX templates and produces PDFs, with a numbered history.</p>
-          <p class="p-stack mono">Next.js 16 &middot; React 19 &middot; TypeScript &middot; Tailwind</p>
-          <button class="btn sm" data-open="contract-generator">Read more</button>
-        </div>
-        <div class="p-media">
-          <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">certificate template</span></div><img src="assets/projects/contract-generator/cover.webp" width="1600" height="1000" alt="Certificate template generated and filled by the Contract Generator repository" loading="lazy" decoding="async"></div>
-          <p class="cap mono">Certificate template from the Contract Generator repository.</p>
-        </div>
-      </article>
+    <article class="pcard" data-slug="zenzebra-sales-crm">
+      <figure class="pc-img">
+        <div class="shot"><img src="assets/projects/zenzebra-sales-crm/cover.webp" width="1600" height="1000" alt="Sign-in screen of the ZenZebra Sales CRM" loading="lazy" decoding="async"></div>
+        <figcaption>The app needs a login, so this is the sign-in page.</figcaption>
+      </figure>
+      <div class="pc-text">
+        <h3>ZenZebra Sales CRM</h3>
+        <p class="pc-d">A sales dashboard for ZenZebra&rsquo;s stores. Data comes in from Excel files and from Odoo, goes into a Postgres database, and there are audit pages to check that the totals match.</p>
+        <ul class="pc-tags" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Neon Postgres</li><li>Odoo</li></ul>
+        <button class="more magnetic" data-magnetic="0.14" data-open="zenzebra-sales-crm">More about this &rarr;</button>
+      </div>
+    </article>
 
-      <article class="panel" data-slug="zz-barcode">
-        <div class="p-text">
-          <p class="p-num mono">03</p>
-          <h3>ZZ<br>Barcode</h3>
-          <p class="tags mono"><span>Tooling</span><span>Print</span></p>
-          <p class="p-desc">Lay out A4 barcode label sheets in the browser, add products by hand, from Excel or from Odoo, and print on any normal printer.</p>
-          <p class="p-stack mono">Next.js 16 &middot; jsbarcode &middot; next-intl &middot; Odoo</p>
-          <button class="btn sm" data-open="zz-barcode">Read more</button>
-        </div>
-        <div class="p-media">
-          <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">label editor</span></div><img src="assets/projects/zz-barcode/cover.webp" width="1600" height="1000" alt="Barcode label editor hero mockup from the ZZ Barcode repository" loading="lazy" decoding="async"></div>
-          <p class="cap mono">Label sheet editor mockup from the ZZ Barcode repository.</p>
-        </div>
-      </article>
+    <article class="pcard" data-slug="contract-generator">
+      <figure class="pc-img">
+        <div class="shot"><img src="assets/projects/contract-generator/cover.webp" width="1600" height="1000" alt="Proforma invoice screen of the Contract Generator" loading="lazy" decoding="async"></div>
+        <figcaption>Proforma invoice page.</figcaption>
+      </figure>
+      <div class="pc-text">
+        <h3>Contract Generator</h3>
+        <p class="pc-d">An internal tool that makes contracts and documents. It reads details from Google Sheets, fills Word templates, makes the PDF and keeps a numbered history.</p>
+        <ul class="pc-tags" aria-label="Stack"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind</li></ul>
+        <button class="more magnetic" data-magnetic="0.14" data-open="contract-generator">More about this &rarr;</button>
+      </div>
+    </article>
 
-      <article class="panel" data-slug="website-contact-scraper">
-        <div class="p-text">
-          <p class="p-num mono">04</p>
-          <h3>Contact<br>Scraper</h3>
-          <p class="tags mono"><span>Python</span><span>Data</span></p>
-          <p class="p-desc">A Python script that takes a list of websites, finds contact details and saves them to PostgreSQL and a styled Excel file.</p>
-          <p class="p-stack mono">Python &middot; BeautifulSoup &middot; pandas &middot; PostgreSQL</p>
-          <button class="btn sm" data-open="website-contact-scraper">Read more</button>
-        </div>
-        <div class="p-media">
-          <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">terminal</span></div><img class="fit" src="assets/projects/website-contact-scraper/cover.webp" width="1600" height="1000" alt="Terminal output of a scraper run: five pages scraped and one hundred records saved" loading="lazy" decoding="async"></div>
-          <p class="cap mono">Terminal run from the Athens Python task.</p>
-        </div>
-      </article>
+    <article class="pcard" data-slug="zz-barcode">
+      <figure class="pc-img">
+        <div class="shot"><img src="assets/projects/zz-barcode/cover.webp" width="1600" height="1000" alt="Barcode label editor with fifteen sample product labels on an A4 sheet" loading="lazy" decoding="async"></div>
+        <figcaption>Label editor with some sample products.</figcaption>
+      </figure>
+      <div class="pc-text">
+        <h3>ZZ Barcode</h3>
+        <p class="pc-d">Make an A4 sheet of barcode labels in the browser. Add products by hand, from Excel or from Odoo, then print it on a normal printer.</p>
+        <ul class="pc-tags" aria-label="Stack"><li>Next.js 16</li><li>jsbarcode</li><li>next-intl</li><li>Odoo</li></ul>
+        <button class="more magnetic" data-magnetic="0.14" data-open="zz-barcode">More about this &rarr;</button>
+      </div>
+    </article>
 
-      <article class="panel" data-slug="folder-inventory-scanner">
-        <div class="p-text">
-          <p class="p-num mono">05</p>
-          <h3>Folder<br>Scanner</h3>
-          <p class="tags mono"><span>Python</span><span>Utility</span></p>
-          <p class="p-desc">Scans a folder or a zip file, can filter by type and size, and writes a CSV, a text report and a log.</p>
-          <p class="p-stack mono">Python standard library &middot; Tkinter</p>
-          <button class="btn sm" data-open="folder-inventory-scanner">Read more</button>
-        </div>
-        <div class="p-media">
-          <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">terminal</span></div><img src="assets/projects/folder-inventory-scanner/cover.webp" width="1600" height="1000" alt="Terminal output of the folder scanner summarising seven files by folder, category and extension" loading="lazy" decoding="async"></div>
-          <p class="cap mono">Real output from a run on the repo&rsquo;s sample data.</p>
-        </div>
-      </article>
+    <article class="pcard" data-slug="website-contact-scraper">
+      <figure class="pc-img">
+        <div class="shot"><img class="fit" src="assets/projects/website-contact-scraper/cover.webp" width="1600" height="1000" alt="Terminal output of a scraper run: five pages scraped and one hundred records saved" loading="lazy" decoding="async"></div>
+        <figcaption>A run in the terminal.</figcaption>
+      </figure>
+      <div class="pc-text">
+        <h3>Contact Scraper</h3>
+        <p class="pc-d">A Python script for the Athens task. Give it websites, and it collects contact details and saves them to PostgreSQL and an Excel file.</p>
+        <ul class="pc-tags" aria-label="Stack"><li>Python</li><li>BeautifulSoup</li><li>pandas</li><li>PostgreSQL</li></ul>
+        <button class="more magnetic" data-magnetic="0.14" data-open="website-contact-scraper">More about this &rarr;</button>
+      </div>
+    </article>
+
+    <article class="pcard" data-slug="folder-inventory-scanner">
+      <figure class="pc-img">
+        <div class="shot"><img class="fit" src="assets/projects/folder-inventory-scanner/cover.webp" width="1600" height="1000" alt="Terminal output of the folder scanner summarising seven files by folder, category and extension" loading="lazy" decoding="async"></div>
+        <figcaption>Output from the sample files in the repo.</figcaption>
+      </figure>
+      <div class="pc-text">
+        <h3>Folder Scanner</h3>
+        <p class="pc-d">Scans a folder or a zip file and lists every file. You can filter by type and size. It writes a CSV, a text report and a log.</p>
+        <ul class="pc-tags" aria-label="Stack"><li>Python</li><li>Standard library</li><li>Tkinter</li></ul>
+        <button class="more magnetic" data-magnetic="0.14" data-open="folder-inventory-scanner">More about this &rarr;</button>
+      </div>
+    </article>
 
     </div>
   </div>
 </section>
 
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">02 / Background</p>
+        <h2 class="sec-title">About me</h2>
+      </div>
+      <p class="sec-sub">Based in Delhi NCR, studying Computer Science while building practical internal software.</p>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-copy">
+        <p class="about-lead" id="fill">I&rsquo;m Gautam, from the Delhi NCR area. I&rsquo;m studying Computer Science and Engineering at B.M. Institute of Engineering &amp; Technology in Sonipat (2024&ndash;2028).</p>
+        <p>I&rsquo;m currently an AI Engineer Intern at ZenZebra. Most of what I&rsquo;ve built there is small internal tools for jobs people were doing by hand, like contracts, barcode labels and sales numbers.</p>
+
+        <div class="skill-groups">
+          <div class="skill-box">
+            <h3>Frontend</h3>
+            <ul class="skill-pills">
+              <li><a href="https://www.google.com/search?q=HTML" target="_blank" rel="noopener noreferrer">HTML</a></li>
+              <li><a href="https://www.google.com/search?q=CSS" target="_blank" rel="noopener noreferrer">CSS</a></li>
+              <li><a href="https://www.google.com/search?q=JavaScript" target="_blank" rel="noopener noreferrer">JavaScript</a></li>
+              <li><a href="https://www.google.com/search?q=TypeScript" target="_blank" rel="noopener noreferrer">TypeScript</a></li>
+              <li><a href="https://www.google.com/search?q=React" target="_blank" rel="noopener noreferrer">React</a></li>
+              <li><a href="https://www.google.com/search?q=Next.js" target="_blank" rel="noopener noreferrer">Next.js</a></li>
+              <li><a href="https://www.google.com/search?q=Tailwind+CSS" target="_blank" rel="noopener noreferrer">Tailwind CSS</a></li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Backend &amp; Data</h3>
+            <ul class="skill-pills">
+              <li><a href="https://www.google.com/search?q=Python+programming+language" target="_blank" rel="noopener noreferrer">Python</a></li>
+              <li><a href="https://www.google.com/search?q=FastAPI" target="_blank" rel="noopener noreferrer">FastAPI</a></li>
+              <li><a href="https://www.google.com/search?q=REST+APIs" target="_blank" rel="noopener noreferrer">REST APIs</a></li>
+              <li><a href="https://www.google.com/search?q=pandas+python" target="_blank" rel="noopener noreferrer">pandas</a></li>
+              <li><a href="https://www.google.com/search?q=PostgreSQL" target="_blank" rel="noopener noreferrer">PostgreSQL</a></li>
+              <li><a href="https://www.google.com/search?q=SQL" target="_blank" rel="noopener noreferrer">SQL</a></li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Platforms &amp; Tools</h3>
+            <ul class="skill-pills">
+              <li><a href="https://www.google.com/search?q=Odoo" target="_blank" rel="noopener noreferrer">Odoo</a></li>
+              <li><a href="https://www.google.com/search?q=Git" target="_blank" rel="noopener noreferrer">Git</a></li>
+              <li><a href="https://www.google.com/search?q=GitHub" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="https://www.google.com/search?q=Postman" target="_blank" rel="noopener noreferrer">Postman</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="about-card">
+        <div class="about-photo">
+          <img src="assets/portrait.webp" width="960" height="1280" alt="Gautam Sharma portrait" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true">
+        </div>
+        <dl class="about-facts">
+          <div><dt>Degree</dt><dd>B.Tech Computer Science &amp; Engineering</dd></div>
+          <div><dt>College</dt><dd>BMIET, Sonipat (2024&ndash;2028)</dd></div>
+          <div><dt>Current Focus</dt><dd>Internal tools, web apps &amp; Python automation</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
 <section class="sec experience" id="experience">
   <div class="wrap">
-    <p class="mono num">03 / Experience</p>
-    <h2 class="split">Where I&rsquo;ve <em>worked.</em></h2>
-    <div class="exp-grid">
-      <ol class="tl" id="tl">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">03 / Timeline</p>
+        <h2 class="sec-title">Experience</h2>
+      </div>
+      <p class="sec-sub">Internships, developer work, and academic timeline.</p>
+    </div>
+
+    <div class="exp-layout">
+      <div class="tl-wrap" id="tl">
         <span class="tl-rail" aria-hidden="true"><span class="tl-fill" id="tl-fill"></span></span>
-        <li class="tl-item">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="mono when">1 June 2026 &ndash; 31 July 2026</p>
-          <h3>AI Intern</h3>
-          <p class="org">White Athens &middot; Remote</p>
-        </li>
-        <!-- TO CONFIRM: ZenZebra internship year -->
-        <li class="tl-item">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="mono when">29 June &ndash; 1 October</p>
-          <h3>AI Intern</h3>
-          <p class="org">ZenZebra &middot; Okhla, New Delhi</p>
-        </li>
-        <!-- TO CONFIRM: HireOX.AI current status -->
-        <li class="tl-item">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="mono when">2025</p>
-          <h3>Frontend Developer</h3>
-          <p class="org">HireOX.AI</p>
-        </li>
-      </ol>
-      <div class="side">
-        <div class="card">
-          <p class="mono">Education</p>
+        <ul class="jobs">
+          <li class="job-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <span class="when">1 June &ndash; 31 July 2026</span>
+            <div>
+              <h3>AI Intern &mdash; White Athens</h3>
+              <p class="job-meta">Remote</p>
+              <p class="job-desc">Worked on Artificial Intelligence, Generative AI, and Intelligent Automation tasks, including Python scraping and file utility scripts.</p>
+            </div>
+          </li>
+          <!-- TO CONFIRM: ZenZebra internship year -->
+          <li class="job-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <span class="when">29 June &ndash; 1 October</span>
+            <div>
+              <h3>AI Intern &mdash; ZenZebra</h3>
+              <p class="job-meta">Okhla, New Delhi</p>
+              <p class="job-desc">Contributed to internal automation workflows, barcode tooling, document generation, and dashboard work.</p>
+            </div>
+          </li>
+          <!-- TO CONFIRM: HireOX.AI current status -->
+          <li class="job-item">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <span class="when">2025</span>
+            <div>
+              <h3>Frontend Developer &mdash; HireOX.AI</h3>
+              <p class="job-meta">Frontend Engineering</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="exp-cards">
+        <div class="info-card">
+          <p class="card-kicker">Education</p>
           <h3>B.Tech, Computer Science &amp; Engineering</h3>
-          <p class="org">B.M. Institute of Engineering &amp; Technology, Sonipat &middot; 2024&ndash;2028</p>
+          <p class="card-sub">B.M. Institute of Engineering &amp; Technology, Sonipat</p>
+          <p class="card-years">2024 &ndash; 2028</p>
         </div>
-        <div class="card">
-          <p class="mono">Certificates</p>
-          <h3>Internship certificates</h3>
-          <p class="org">To be added.</p>
-          <!-- TO CONFIRM: certificate files -->
+        <!-- TO CONFIRM: internship certificate files -->
+        <div class="info-card">
+          <p class="card-kicker">Certificates</p>
+          <h3>Internship Certificates</h3>
+          <p class="card-sub">Certificate documents will be linked here once files are added to the repository.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="sec contact" id="contact">
   <div class="wrap">
-    <p class="mono num">04 / Contact</p>
-    <h2 class="lets">Let&rsquo;s <em>talk.</em></h2>
-    <p class="contact-note">I&rsquo;m open to internships and project work. Email is the quickest way to reach me.</p>
-    <ul class="c-list">
-      <li><span class="mono">Email</span><a href="mailto:gautam18032007@gmail.com" class="c-big">gautam18032007@gmail.com</a><button class="copy mono" data-copy="gautam18032007@gmail.com" aria-label="Copy email address">Copy</button></li>
-      <li><span class="mono">Phone</span><a href="tel:+919256949605">+91 9256949605</a><button class="copy mono" data-copy="+91 9256949605" aria-label="Copy phone number">Copy</button></li>
-      <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/gautam-sharma-188516330" target="_blank" rel="noopener noreferrer">linkedin.com/in/gautam-sharma-188516330</a></li>
-      <li><span class="mono">GitHub</span><a href="https://github.com/gautam18032007-sudo" target="_blank" rel="noopener noreferrer">github.com/gautam18032007-sudo</a></li>
-      <li><span class="mono">Discord</span><span>gautam037035</span><button class="copy mono" data-copy="gautam037035" aria-label="Copy Discord username">Copy</button></li>
-    </ul>
+    <div class="sec-head">
+      <div>
+        <p class="kicker">04 / Get in touch</p>
+        <h2 class="sec-title">Contact</h2>
+      </div>
+      <p class="sec-sub">Open to internships and practical software projects.</p>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-intro">
+        <p class="contact-big">Email or message is the quickest way to reach me.</p>
+        <p class="contact-copy">Available for internships, full-stack web builds, and Python automation work in Delhi NCR or remote.</p>
+        <p class="contact-cta">
+          <a class="btn magnetic" data-magnetic="0.16" href="mailto:gautam18032007@gmail.com">Send an email &rarr;</a>
+        </p>
+      </div>
+
+      <ul class="c-list">
+        <li><span class="label">Email</span><a href="mailto:gautam18032007@gmail.com">gautam18032007@gmail.com</a> <button class="copy" data-copy="gautam18032007@gmail.com" aria-label="Copy email address">copy</button></li>
+        <li><span class="label">Phone</span><a href="tel:+919256949605">+91 9256949605</a> <button class="copy" data-copy="+91 9256949605" aria-label="Copy phone number">copy</button></li>
+        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/gautam-sharma-188516330" target="_blank" rel="noopener noreferrer">linkedin.com/in/gautam-sharma-188516330 &nearr;</a></li>
+        <li><span class="label">GitHub</span><a href="https://github.com/gautam18032007-sudo" target="_blank" rel="noopener noreferrer">github.com/gautam18032007-sudo &nearr;</a></li>
+        <li><span class="label">Discord</span><span>gautam037035</span> <button class="copy" data-copy="gautam037035" aria-label="Copy Discord username">copy</button></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -243,34 +322,42 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="mono">&copy; <span id="yr">2026</span> Gautam Sharma &middot; New Delhi</p>
-    <a class="mono totop" href="#top" data-nav>Back to top &uarr;</a>
+    <p>&copy; <span id="yr">2026</span> Gautam Sharma &middot; New Delhi</p>
+    <div class="foot-links">
+      <a href="#work" data-nav>Work</a>
+      <a href="#about" data-nav>About</a>
+      <a href="#experience" data-nav>Experience</a>
+      <a href="#contact" data-nav>Contact</a>
+      <a class="totop magnetic" data-magnetic="0.14" href="#top" data-nav>Back to top &uarr;</a>
+    </div>
   </div>
 </footer>
 
 <div class="overlay" id="overlay" hidden></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true" data-lenis-prevent>
   <div class="d-top">
-    <p class="mono" id="d-count">01 / 05</p>
-    <button class="d-close mono" id="d-close" aria-label="Close project details">Close &times;</button>
+    <p class="label" id="d-count">01 / 05</p>
+    <button class="d-close" id="d-close" aria-label="Close project details">Close &times;</button>
   </div>
+  <div class="d-prog" id="d-prog" aria-hidden="true"></div>
   <div class="d-body">
     <div class="d-gallery">
-      <div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" id="d-url">project</span></div><div class="d-stage" id="d-stage"></div></div>
+      <div class="d-stage" id="d-stage"></div>
       <div class="d-dots" id="d-dots" aria-label="Gallery"></div>
-      <p class="cap mono" id="d-cap"></p>
+      <p class="cap" id="d-cap"></p>
     </div>
-    <p class="tags mono" id="d-tags"></p>
+    <p class="d-tags" id="d-tags"></p>
     <h2 id="d-title">Project</h2>
     <div id="d-sections"></div>
   </div>
   <div class="d-nav">
-    <button class="d-btn mono" id="d-prev"><span>&larr; Previous</span><b id="d-prev-t"></b></button>
-    <button class="d-btn mono right" id="d-next"><span>Next &rarr;</span><b id="d-next-t"></b></button>
+    <button class="d-btn" id="d-prev"><span>&larr; Previous</span><b id="d-prev-t"></b></button>
+    <button class="d-btn right" id="d-next"><span>Next &rarr;</span><b id="d-next-t"></b></button>
   </div>
 </aside>
 
-<div class="toast mono" id="toast" role="status" aria-live="polite">Copied</div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
