@@ -17,11 +17,12 @@
   position:sticky;
   top:0;
   height:100svh;
-  min-height:660px;
+  height:100dvh;
+  min-height:0;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding:74px 0 36px;
+  padding:calc(64px + env(safe-area-inset-top)) 0 28px;
   overflow:hidden;
 }
 
@@ -89,8 +90,10 @@
   will-change:transform;
 }
 
-#work .deck-area:hover{
-  animation-play-state:paused;
+@media (hover:hover) and (pointer:fine){
+  #work .deck-area:hover{
+    animation-play-state:paused;
+  }
 }
 
 @keyframes deckFloat{
@@ -195,20 +198,22 @@
   background:linear-gradient(142deg,rgba(255,31,45,.72),rgba(236,211,181,.26) 40%,rgba(236,211,181,.05));
 }
 
-#work .fcard:hover{
-  z-index:16;
-  transform:
-    translate3d(0,calc(var(--ty) - 22px),0)
-    rotate(calc(var(--deg) * .72))
-    scale(1.035);
-}
+@media (hover:hover) and (pointer:fine){
+  #work .fcard:hover{
+    z-index:16;
+    transform:
+      translate3d(0,calc(var(--ty) - 22px),0)
+      rotate(calc(var(--deg) * .72))
+      scale(1.035);
+  }
 
-#work .fcard:hover::before{
-  background:linear-gradient(142deg,rgba(236,211,181,.48),rgba(236,211,181,.12) 48%,rgba(236,211,181,.05));
-}
+  #work .fcard:hover::before{
+    background:linear-gradient(142deg,rgba(236,211,181,.48),rgba(236,211,181,.12) 48%,rgba(236,211,181,.05));
+  }
 
-#work .fcard.on:hover::before{
-  background:linear-gradient(142deg,rgba(255,31,45,.88),rgba(236,211,181,.32) 44%,rgba(236,211,181,.06));
+  #work .fcard.on:hover::before{
+    background:linear-gradient(142deg,rgba(255,31,45,.88),rgba(236,211,181,.32) 44%,rgba(236,211,181,.06));
+  }
 }
 
 #work .fc-top{
@@ -321,7 +326,12 @@
 #work .fp-close-icon{
   font-size:17px;
   line-height:1;
-  padding:2px 4px;
+  min-width:34px;
+  min-height:34px;
+  display:inline-grid;
+  place-items:center;
+  padding:4px;
+  margin:-4px -6px 0 0;
   color:rgba(236,211,181,.48);
   transition:color .2s ease;
 }
@@ -470,17 +480,24 @@
 
 #work .fp-dots{
   display:inline-flex;
-  gap:5px;
+  gap:8px;
   align-items:center;
 }
 
 #work .fp-dots button{
+  position:relative;
   display:block;
-  width:6px;
-  height:6px;
+  width:7px;
+  height:7px;
   border-radius:99px;
-  background:rgba(236,211,181,.2);
+  background:rgba(236,211,181,.22);
   transition:width .25s ease,background .25s ease;
+}
+
+#work .fp-dots button::after{
+  content:"";
+  position:absolute;
+  inset:-11px -5px;
 }
 
 #work .fp-dots button:hover{
@@ -492,24 +509,41 @@
   background:#FF1F2D;
 }
 
+@media (max-height:760px) and (min-width:1025px){
+  #work .work-sticky{padding:calc(54px + env(safe-area-inset-top)) 0 16px}
+  #work .work-head{margin-bottom:16px}
+  #work .work-title{font-size:clamp(1.95rem,3.4vw,2.85rem)}
+  #work .fan{height:316px;padding-top:6px}
+  #work .fcard{flex-basis:188px;width:188px;height:258px;margin-left:-108px;padding:16px 15px}
+  #work .fpanel{min-height:430px;padding:20px 22px 18px}
+  #work .fp-title{font-size:27px;margin-bottom:9px}
+  #work .fp-lines{margin-bottom:12px}
+  #work .fp-peek{height:72px}
+}
+
 @media (max-width:1024px){
   #work .work-track{height:auto}
-  #work .work-sticky{position:static;height:auto;min-height:0;padding:72px 0}
-  #work .work-stage{grid-template-columns:1fr}
+  #work .work-sticky{position:static;height:auto;min-height:0;padding:68px 0}
+  #work .work-stage{grid-template-columns:1fr;perspective:none;gap:24px}
   #work .work-head{padding-left:0}
-  #work .fpanel{max-width:440px;min-height:430px}
+  #work .fpanel{width:100%;max-width:560px;min-height:0;margin-inline:auto}
   #work .fan{
     height:auto;
     justify-content:flex-start;
     overflow-x:auto;
-    padding:8px 4px 16px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    padding:10px 6px 18px;
+    scroll-padding-inline:12px;
     gap:12px;
     scroll-snap-type:x mandatory;
   }
+  #work .fan::-webkit-scrollbar{display:none}
   #work .fcard{
-    flex:0 0 210px;
-    width:210px;
-    height:234px;
+    flex:0 0 200px;
+    width:200px;
+    height:232px;
     margin-left:0;
     --deal:1!important;
     opacity:1!important;
@@ -520,6 +554,15 @@
   #work .fcard.on{
     transform:translateY(-4px)!important;
   }
+}
+
+@media (max-width:560px){
+  #work .work-sticky{padding:54px 0 60px}
+  #work .fcard{flex:0 0 184px;width:184px;height:220px;padding:16px 15px}
+  #work .fc-title{font-size:17px}
+  #work .fpanel{padding:22px 18px 18px}
+  #work .fp-title{font-size:26px}
+  #work .fp-cta{width:100%;min-height:44px}
 }
 
 @media (prefers-reduced-motion:reduce){

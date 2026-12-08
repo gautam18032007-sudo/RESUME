@@ -63,11 +63,13 @@
   display:flex;
   justify-content:center;
   align-items:flex-start;
-  gap:clamp(14px,1.6vw,22px);
-  padding:0 clamp(16px,3vw,36px) 20px;
+  gap:clamp(12px,1.5vw,22px);
+  padding:0 clamp(16px,3vw,36px) 22px;
   max-width:1380px;
   margin:0 auto;
   overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
   scrollbar-width:none;
 }
 #experience .badge-rail::-webkit-scrollbar{display:none}
@@ -77,8 +79,8 @@
   --mx:50%;
   --my:20%;
   position:relative;
-  flex:0 0 202px;
-  width:202px;
+  flex:0 0 clamp(178px,14.5vw,202px);
+  width:clamp(178px,14.5vw,202px);
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -105,11 +107,17 @@
   }
 }
 
-#experience .id-badge:hover,
-#experience .id-badge:focus-within{
-  animation-play-state:paused;
-  transform:translate3d(0,-14px,0) rotate(0deg);
-  z-index:8;
+@media (hover:hover) and (pointer:fine){
+  #experience .id-badge:hover,
+  #experience .id-badge:focus-within{
+    animation-play-state:paused;
+    transform:translate3d(0,-14px,0) rotate(0deg);
+    z-index:8;
+  }
+}
+
+#experience .badge-card:active{
+  transform:scale(.98);
 }
 
 /* Woven Lanyard Ribbon */
@@ -409,6 +417,7 @@
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
   opacity:0;
+  touch-action:none;
   transition:opacity .3s ease;
 }
 .exp-overlay.show{opacity:1}
@@ -418,8 +427,9 @@
   left:50%;
   top:50%;
   z-index:200;
-  width:min(560px,calc(100vw - 28px));
-  max-height:calc(100svh - 40px);
+  width:min(560px,calc(100vw - 24px));
+  max-height:calc(100svh - 32px);
+  max-height:calc(100dvh - 32px);
   transform:translate(-50%,-46%) scale(.96);
   opacity:0;
   pointer-events:none;
@@ -467,13 +477,13 @@
   color:#FF4D55;
 }
 .em-close{
-  width:30px;
-  height:30px;
+  width:38px;
+  height:38px;
   border-radius:999px;
   border:1px solid rgba(236,211,181,.18);
   display:grid;
   place-items:center;
-  font-size:18px;
+  font-size:20px;
   line-height:1;
   color:#ECD3B5;
   transition:border-color .2s ease,color .2s ease;
@@ -532,6 +542,8 @@
   z-index:2;
   flex:1;
   overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
   padding:4px 24px 20px;
   display:flex;
   flex-direction:column;
@@ -619,10 +631,11 @@
   margin-left:auto;
 }
 .em-step{
-  padding:8px 14px;
+  min-height:38px;
+  padding:8px 16px;
   border-radius:999px;
   border:1px solid rgba(236,211,181,.16);
-  font-size:12px;
+  font-size:12.5px;
   color:rgba(236,211,181,.75);
   transition:border-color .2s ease,color .2s ease;
 }
@@ -633,14 +646,21 @@
 
 @media (max-width:600px){
   .em-facts{grid-template-columns:1fr}
+  .em-head{padding:16px 18px 12px}
+  .em-body{padding:4px 18px 18px}
+  .em-foot{padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
 }
 
-@media (max-width:1280px){
+@media (max-width:1180px){
   #experience .badge-rail{
     justify-content:flex-start;
+    padding-inline:clamp(18px,4vw,32px);
+    scroll-padding-inline:clamp(18px,4vw,32px);
     scroll-snap-type:x proximity;
   }
   #experience .id-badge{
+    flex:0 0 198px;
+    width:198px;
     scroll-snap-align:center;
   }
 }

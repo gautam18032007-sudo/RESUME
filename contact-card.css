@@ -193,11 +193,13 @@
   transition: color 0.18s ease, text-decoration-color 0.18s ease, transform 0.18s ease;
 }
 
-#contact .ct-links a:hover,
-#contact .ct-link-btn:hover {
-  color: #FF4D55;
-  text-decoration-color: #ECD3B5;
-  transform: translateX(4px);
+@media (hover:hover) and (pointer:fine){
+  #contact .ct-links a:hover,
+  #contact .ct-link-btn:hover {
+    color: #FF4D55;
+    text-decoration-color: #ECD3B5;
+    transform: translateX(4px);
+  }
 }
 
 #contact .ct-photo-wrap {
@@ -216,10 +218,12 @@
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
 }
 
-#contact .ct-photo-wrap:hover {
-  transform: rotate(0deg) translateY(-4px);
-  border-color: rgba(255, 31, 45, 0.52);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.94), 0 0 28px rgba(255, 31, 45, 0.16);
+@media (hover:hover) and (pointer:fine){
+  #contact .ct-photo-wrap:hover {
+    transform: rotate(0deg) translateY(-4px);
+    border-color: rgba(255, 31, 45, 0.52);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.94), 0 0 28px rgba(255, 31, 45, 0.16);
+  }
 }
 
 #contact .ct-photo-wrap img {
@@ -439,5 +443,48 @@
   #contact .ct-photo-wrap {
     max-width: 100%;
     transform: rotate(-1deg);
+  }
+
+  #contact .ct-copy {
+    min-height: 32px;
+    padding: 5px 12px;
+  }
+
+  #contact .ct-links a,
+  #contact .ct-link-btn {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 420px) {
+  #contact .ct-title {
+    font-size: 2.55rem;
+  }
+
+  #contact .ct-links a,
+  #contact .ct-link-btn {
+    font-size: 1.15rem;
+  }
+
+  #contact .ct-hello {
+    font-size: 2.05rem;
+    gap: 12px;
+  }
+
+  #contact .ct-dot {
+    width: 32px;
+    height: 32px;
+  }
+
+  #contact .ct-botbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  #contact .ct-loc {
+    text-align: left;
   }
 }
