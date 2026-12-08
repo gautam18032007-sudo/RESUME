@@ -691,7 +691,7 @@
 
       const fx = document.createElement('span');
       fx.className = 'paw-click-ring';
-      if (t.closest('.hero, .ticker, .work, .experience, .foot, .exp-modal, .exp-overlay, .overlay')) {
+      if (t.closest('.hero, .ticker, .work, .experience, .contact, .foot, .exp-modal, .exp-overlay, .overlay, .ct-panel')) {
         fx.classList.add('on-dark');
       }
       fx.style.left = `${e.clientX}px`;
@@ -804,8 +804,10 @@
     gsap.from('#experience .id-badge', { opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#badge-rail', start: 'top 84%', once: true } });
   }
 
-  // contact rows
-  gsap.from('.c-list li', { y: 20, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '.c-list', start: 'top 88%', once: true } });
+  // contact framed card items
+  if ($('#contact .ct-frame')) {
+    gsap.from('#contact .ct-item, #contact .ct-hello-slot', { y: 18, opacity: 0, duration: 0.7, stagger: 0.09, ease: 'power2.out', scrollTrigger: { trigger: '#contact .ct-grid', start: 'top 94%', once: true } });
+  }
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());

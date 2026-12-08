@@ -16,10 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=10">
-<link rel="stylesheet" href="work-fan.css?v=10">
-<link rel="stylesheet" href="exp-badges.css?v=10">
-<link rel="stylesheet" href="paw-cursor.css?v=10">
+<link rel="stylesheet" href="base.css?v=12">
+<link rel="stylesheet" href="work-fan.css?v=12">
+<link rel="stylesheet" href="exp-badges.css?v=12">
+<link rel="stylesheet" href="contact-card.css?v=12">
+<link rel="stylesheet" href="paw-cursor.css?v=12">
 </head>
 <body>
 <!--
@@ -436,33 +437,85 @@
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT (MATCHED TO REFERENCE LAYOUT USING GAUTAM PALETTE, PROJECTS & DETAILS) -->
 <section class="sec contact" id="contact">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <p class="kicker">04 / Get in touch</p>
-        <h2 class="sec-title">Contact</h2>
-      </div>
-      <p class="sec-sub">Open to internships and practical software projects.</p>
-    </div>
-
-    <div class="contact-layout">
-      <div class="contact-intro">
-        <p class="contact-big">Email or message is the quickest way to reach me.</p>
-        <p class="contact-copy">Available for internships, full-stack web builds, and Python automation work in Delhi NCR or remote.</p>
-        <p class="contact-cta">
-          <a class="btn magnetic" data-magnetic="0.16" href="mailto:gautam18032007@gmail.com">Send an email &rarr;</a>
-        </p>
+    <div class="ct-frame">
+      <div class="ct-topbar">
+        <span class="ct-wordmark">GAUTAM SHARMA</span>
+        <div class="ct-top-nav">
+          <a href="#work" data-nav>WORK</a>
+          <a href="#about" data-nav>ABOUT</a>
+          <a href="#experience" data-nav>EXPERIENCE</a>
+        </div>
       </div>
 
-      <ul class="c-list">
-        <li><span class="label">Email</span><a href="mailto:gautam18032007@gmail.com">gautam18032007@gmail.com</a> <button class="copy" data-copy="gautam18032007@gmail.com" aria-label="Copy email address">copy</button></li>
-        <li><span class="label">Phone</span><a href="tel:+919256949605">+91 9256949605</a> <button class="copy" data-copy="+91 9256949605" aria-label="Copy phone number">copy</button></li>
-        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/gautam-sharma-188516330" target="_blank" rel="noopener noreferrer">linkedin.com/in/gautam-sharma-188516330 &nearr;</a></li>
-        <li><span class="label">GitHub</span><a href="https://github.com/gautam18032007-sudo" target="_blank" rel="noopener noreferrer">github.com/gautam18032007-sudo &nearr;</a></li>
-        <li><span class="label">Discord</span><span>gautam037035</span> <button class="copy" data-copy="gautam037035" aria-label="Copy Discord username">copy</button></li>
-      </ul>
+      <div class="ct-panel">
+        <div class="ct-top">
+          <div class="ct-head-col">
+            <h2 class="ct-title">Contact:</h2>
+            <nav class="ct-links" aria-label="Direct contact channels">
+              <a href="mailto:gautam18032007@gmail.com">Email</a>
+              <a href="tel:+919256949605">Phone</a>
+              <a href="https://www.linkedin.com/in/gautam-sharma-188516330" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/gautam18032007-sudo" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <button type="button" class="ct-link-btn" data-copy="gautam037035" aria-label="Copy Discord username gautam037035">Discord</button>
+            </nav>
+          </div>
+
+          <figure class="ct-photo-wrap">
+            <img src="assets/portrait.webp" width="960" height="1280" alt="Gautam Sharma portrait" loading="lazy" decoding="async" onerror="this.closest('.ct-photo-wrap').hidden=true">
+          </figure>
+        </div>
+
+        <div class="ct-grid">
+          <div class="ct-item">
+            <span class="ct-num" aria-hidden="true">1</span>
+            <p class="ct-label">Email:</p>
+            <p class="ct-val">
+              <a href="mailto:gautam18032007@gmail.com">gautam18032007@gmail.com</a>
+              <button type="button" class="ct-copy" data-copy="gautam18032007@gmail.com" aria-label="Copy email address">copy</button>
+            </p>
+            <p class="ct-desc">Best way to reach me for internships, full-stack web apps, and Python automation builds.</p>
+          </div>
+
+          <div class="ct-item">
+            <span class="ct-num" aria-hidden="true">2</span>
+            <p class="ct-label">Phone &amp; Discord:</p>
+            <p class="ct-val">
+              <a href="tel:+919256949605">+91 9256949605</a>
+              <button type="button" class="ct-copy" data-copy="+91 9256949605" aria-label="Copy phone number">copy</button>
+              <span class="ct-sep">&middot;</span>
+              <span>Discord: gautam037035</span>
+              <button type="button" class="ct-copy" data-copy="gautam037035" aria-label="Copy Discord username">copy</button>
+            </p>
+            <p class="ct-desc">Quick calls or messages welcome &mdash; based in New Delhi and available across Delhi NCR or remote.</p>
+          </div>
+
+          <div class="ct-item">
+            <span class="ct-num" aria-hidden="true">3</span>
+            <p class="ct-label">GitHub &amp; Projects:</p>
+            <p class="ct-val">
+              <a href="https://github.com/gautam18032007-sudo" target="_blank" rel="noopener noreferrer">github.com/gautam18032007-sudo &nearr;</a>
+              <span class="ct-sep">&middot;</span>
+              <a href="https://www.linkedin.com/in/gautam-sharma-188516330" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </p>
+            <p class="ct-desc">Check out my five shipped builds &mdash; ZenZebra Sales CRM, Contract Generator, ZZ Barcode, Contact Scraper, and Folder Scanner.</p>
+          </div>
+
+          <div class="ct-hello-slot">
+            <a class="ct-hello" href="mailto:gautam18032007@gmail.com">
+              <span class="ct-dot" aria-hidden="true"></span>
+              <span>Say Hello</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ct-botbar">
+        <span class="ct-sign">Gautam Sharma</span>
+        <span class="ct-loc">NEW DELHI<br>BASED DEVELOPER</span>
+      </div>
     </div>
   </div>
 </section>
@@ -511,6 +564,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=10"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>

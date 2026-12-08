@@ -1,0 +1,443 @@
+/* Contact Section — Framed Editorial Layout Styled in Dark Obsidian Theme */
+
+#contact.contact {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 50% at 50% 0%, rgba(114, 47, 55, 0.14), transparent 72%),
+    radial-gradient(ellipse 52% 45% at 80% 100%, rgba(255, 31, 45, 0.08), transparent 74%),
+    #000000;
+  color: #ECD3B5;
+  padding: clamp(56px, 7vw, 96px) 20px clamp(64px, 8vw, 108px);
+  border-top: 1px solid rgba(236, 211, 181, 0.12);
+  overflow: hidden;
+}
+
+#contact .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+#contact .ct-frame {
+  position: relative;
+  background: #08080a;
+  border: 1px solid rgba(236, 211, 181, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(236, 211, 181, 0.04);
+}
+
+#contact .ct-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(236, 211, 181, 0.24),
+    rgba(255, 31, 45, 0.16) 40%,
+    rgba(236, 211, 181, 0.05) 75%,
+    rgba(255, 31, 45, 0.22) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#contact .ct-topbar,
+#contact .ct-botbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 26px;
+  background: rgba(236, 211, 181, 0.035);
+  color: #ECD3B5;
+  position: relative;
+  z-index: 2;
+}
+
+#contact .ct-topbar {
+  border-bottom: 1px solid rgba(236, 211, 181, 0.12);
+}
+
+#contact .ct-botbar {
+  border-top: 1px solid rgba(236, 211, 181, 0.12);
+}
+
+#contact .ct-wordmark {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ECD3B5;
+}
+
+#contact .ct-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+#contact .ct-top-nav a {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(236, 211, 181, 0.72);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+#contact .ct-top-nav a:hover {
+  color: #FF4D55;
+}
+
+#contact .ct-panel {
+  position: relative;
+  margin: 14px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 74% 0%, rgba(255, 31, 45, 0.17), rgba(114, 47, 55, 0.12) 38%, rgba(12, 12, 14, 0.98) 74%, #070709 100%);
+  color: #ECD3B5;
+  padding: clamp(28px, 4.4vw, 52px) clamp(24px, 4.2vw, 48px) clamp(32px, 4.4vw, 46px);
+  border: 1px solid rgba(255, 31, 45, 0.28);
+  box-shadow: inset 0 1px 0 rgba(236, 211, 181, 0.12);
+  overflow: hidden;
+}
+
+#contact .ct-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 31, 45, 0.45),
+    rgba(236, 211, 181, 0.14) 38%,
+    rgba(236, 211, 181, 0.04) 70%,
+    rgba(255, 77, 85, 0.28) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+#contact .ct-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+#contact .ct-top {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 38%, 400px);
+  gap: 36px;
+  align-items: start;
+}
+
+#contact .ct-head-col {
+  min-width: 0;
+}
+
+#contact .ct-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(3.3rem, 7.2vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+  color: #ECD3B5;
+}
+
+#contact .ct-links {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+#contact .ct-links a,
+#contact .ct-link-btn {
+  display: inline-block;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(1.22rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ECD3B5;
+  background: transparent;
+  border: none;
+  padding: 0 0 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(255, 31, 45, 0.72);
+  text-underline-offset: 6px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease, transform 0.18s ease;
+}
+
+#contact .ct-links a:hover,
+#contact .ct-link-btn:hover {
+  color: #FF4D55;
+  text-decoration-color: #ECD3B5;
+  transform: translateX(4px);
+}
+
+#contact .ct-photo-wrap {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 390px;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(236, 211, 181, 0.22);
+  background: #0d0d10;
+  transform: rotate(-1.8deg);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 31, 45, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+#contact .ct-photo-wrap:hover {
+  transform: rotate(0deg) translateY(-4px);
+  border-color: rgba(255, 31, 45, 0.52);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.94), 0 0 28px rgba(255, 31, 45, 0.16);
+}
+
+#contact .ct-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  filter: contrast(1.04) saturate(0.94);
+}
+
+#contact .ct-grid {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(34px, 4.8vw, 52px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 44px;
+  align-items: end;
+}
+
+#contact .ct-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(236, 211, 181, 0.10);
+}
+
+#contact .ct-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 31, 45, 0.72);
+  background: rgba(255, 31, 45, 0.1);
+  color: #FF4D55;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  box-shadow: 0 0 18px rgba(255, 31, 45, 0.16);
+}
+
+#contact .ct-label {
+  margin: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(236, 211, 181, 0.62);
+}
+
+#contact .ct-val {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-weight: 500;
+  color: #ECD3B5;
+}
+
+#contact .ct-val a {
+  color: #ECD3B5;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.18s ease;
+}
+
+#contact .ct-val a:hover {
+  color: #FF4D55;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#contact .ct-sep {
+  color: rgba(255, 31, 45, 0.68);
+  font-weight: 600;
+}
+
+#contact .ct-copy {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ECD3B5;
+  background: rgba(236, 211, 181, 0.08);
+  border: 1px solid rgba(236, 211, 181, 0.24);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#contact .ct-copy:hover {
+  background: #FF1F2D;
+  border-color: #FF1F2D;
+  color: #ECD3B5;
+}
+
+#contact .ct-desc {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(236, 211, 181, 0.72);
+  max-width: 44ch;
+}
+
+#contact .ct-hello-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-top: 12px;
+}
+
+#contact .ct-hello {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 22px);
+  text-decoration: none;
+  color: #ECD3B5;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  transition: transform 0.22s ease, color 0.18s ease;
+}
+
+#contact .ct-hello:hover {
+  transform: translateX(6px);
+  color: #FF4D55;
+}
+
+#contact .ct-dot {
+  width: clamp(38px, 4.8vw, 56px);
+  height: clamp(38px, 4.8vw, 56px);
+  border-radius: 50%;
+  background: #FF1F2D;
+  box-shadow: 0 0 30px rgba(255, 31, 45, 0.45);
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background 0.18s ease, box-shadow 0.22s ease;
+}
+
+#contact .ct-hello:hover .ct-dot {
+  transform: scale(1.08);
+  background: #ECD3B5;
+  box-shadow: 0 0 26px rgba(236, 211, 181, 0.4);
+}
+
+#contact .ct-sign {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: #ECD3B5;
+}
+
+#contact .ct-loc {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 1.4;
+  color: rgba(236, 211, 181, 0.65);
+}
+
+@media (max-width: 900px) {
+  #contact .ct-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #contact .ct-photo-wrap {
+    justify-self: start;
+    max-width: 340px;
+  }
+
+  #contact .ct-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  #contact .ct-hello-slot {
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  #contact.contact {
+    padding: 40px 12px 52px;
+  }
+
+  #contact .ct-topbar,
+  #contact .ct-botbar {
+    padding: 12px 16px;
+  }
+
+  #contact .ct-top-nav {
+    gap: 14px;
+  }
+
+  #contact .ct-panel {
+    margin: 10px;
+    padding: 24px 18px 28px;
+  }
+
+  #contact .ct-photo-wrap {
+    max-width: 100%;
+    transform: rotate(-1deg);
+  }
+}
