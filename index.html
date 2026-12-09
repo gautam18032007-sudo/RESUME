@@ -7,7 +7,7 @@
   <title>Gautam Sharma | Full-Stack Developer and AI Engineer Intern</title>
   <meta name="description"
     content="Gautam Sharma is a CSE student and AI Engineer Intern at ZenZebra in New Delhi. Full-stack web apps and automation tools built with Next.js, TypeScript and Python.">
-  <meta name="theme-color" content="#ECD3B5">
+  <meta name="theme-color" content="#000000">
   <!-- Before deploying: change og:image to the full https:// URL of assets/og.png -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gautam Sharma | Full-Stack Developer and AI Engineer Intern">
@@ -21,11 +21,12 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="base.css?v=13">
-  <link rel="stylesheet" href="work-fan.css?v=13">
-  <link rel="stylesheet" href="exp-badges.css?v=13">
-  <link rel="stylesheet" href="contact-card.css?v=13">
-  <link rel="stylesheet" href="paw-cursor.css?v=13">
+  <link rel="stylesheet" href="base.css?v=19">
+  <link rel="stylesheet" href="work-fan.css?v=19">
+  <link rel="stylesheet" href="about-bento.css?v=19">
+  <link rel="stylesheet" href="exp-badges.css?v=19">
+  <link rel="stylesheet" href="contact-card.css?v=19">
+  <link rel="stylesheet" href="paw-cursor.css?v=19">
 </head>
 
 <body>
@@ -117,12 +118,12 @@
               <h2 class="work-title">Five real builds made to <em>replace the manual work.</em></h2>
             </div>
 
-            <div class="work-stage">
+            <div class="work-stage" id="work-stage">
               <div class="deck-area">
                 <div class="fan" id="fan" role="listbox" aria-label="Projects 1 to 5">
 
-                  <button type="button" class="fcard on" data-slug="zenzebra-sales-crm" role="option"
-                    aria-selected="true">
+                  <button type="button" class="fcard" data-slug="zenzebra-sales-crm" role="option"
+                    aria-controls="fpanel" aria-selected="false">
                     <span class="fc-top">
                       <strong class="fc-title">ZenZebra CRM</strong>
                       <span class="fc-desc">Multi-store sales metrics ingested from Excel uploads and Odoo into Neon
@@ -137,7 +138,7 @@
                   </button>
 
                   <button type="button" class="fcard" data-slug="contract-generator" role="option"
-                    aria-selected="false">
+                    aria-controls="fpanel" aria-selected="false">
                     <span class="fc-top">
                       <strong class="fc-title">Contract Tool</strong>
                       <span class="fc-desc">Reads client rows from Google Sheets, fills templates and logs numbered
@@ -152,7 +153,8 @@
                     </svg>
                   </button>
 
-                  <button type="button" class="fcard" data-slug="zz-barcode" role="option" aria-selected="false">
+                  <button type="button" class="fcard" data-slug="zz-barcode" role="option"
+                    aria-controls="fpanel" aria-selected="false">
                     <span class="fc-top">
                       <strong class="fc-title">ZZ Barcode</strong>
                       <span class="fc-desc">Generates calibrated A4 barcode label sheets from Excel spreadsheets or
@@ -167,7 +169,7 @@
                   </button>
 
                   <button type="button" class="fcard" data-slug="website-contact-scraper" role="option"
-                    aria-selected="false">
+                    aria-controls="fpanel" aria-selected="false">
                     <span class="fc-top">
                       <strong class="fc-title">Contact Scraper</strong>
                       <span class="fc-desc">Extracts public company contacts across sites into PostgreSQL and Excel
@@ -182,7 +184,7 @@
                   </button>
 
                   <button type="button" class="fcard" data-slug="folder-inventory-scanner" role="option"
-                    aria-selected="false">
+                    aria-controls="fpanel" aria-selected="false">
                     <span class="fc-top">
                       <strong class="fc-title">Folder Scanner</strong>
                       <span class="fc-desc">Walks directories and zip files with filters to output clean CSV
@@ -197,9 +199,10 @@
                   </button>
 
                 </div>
+                <p class="deck-cue" id="deck-cue">Draw your next project.</p>
               </div>
 
-              <article class="fpanel" id="fpanel" aria-live="polite">
+              <article class="fpanel" id="fpanel" aria-live="polite" aria-hidden="true">
                 <svg class="fp-wm" id="fp-wm" viewBox="0 0 80 80" width="114" height="114" fill="none"
                   aria-hidden="true">
                   <rect x="10" y="14" width="60" height="52" rx="8" stroke="currentColor" stroke-width="1.35" />
@@ -210,7 +213,7 @@
                 <div class="fp-head">
                   <p class="fp-kicker" id="fp-kicker">Project 01 &middot; CRM Dashboard</p>
                   <button type="button" class="fp-close-icon" id="fp-expand"
-                    aria-label="Open case study drawer">&times;</button>
+                    aria-label="Close selected project">&times;</button>
                 </div>
 
                 <div class="fp-swap" id="fp-swap">
@@ -257,99 +260,165 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT & SKILLS (JACKIE ZHANG DESK COLLAGE + WEBDEVHARSH 3D TOOLS ARC IN OBSIDIAN THEME) -->
     <section class="sec about" id="about">
-      <div class="wrap">
-        <div class="sec-head">
+      <div class="ab-wrap">
+        <header class="ab-header">
           <div>
-            <p class="kicker">02 / Background</p>
-            <h2 class="sec-title">About me</h2>
+            <p class="ab-kicker">02 / Background</p>
+            <h2 class="ab-title">About <em>me.</em></h2>
           </div>
-          <p class="sec-sub">Based in Delhi NCR, studying Computer Science while building practical internal software.
-          </p>
+          <p class="ab-lead" id="fill">Based in <strong>Delhi NCR</strong>, studying Computer Science at BMIET Sonipat
+            and building internal software at <strong>ZenZebra</strong>.</p>
+        </header>
+
+        <div class="jz-desk" id="jz-desk">
+          <!-- Center Wide-Arms Pose Portrait (Spotlight Focal Point) -->
+          <div class="jz-center-pose">
+            <div class="jz-pose-glow">
+              <img src="assets/portrait-pose.webp" width="1344" height="756"
+                alt="Gautam Sharma standing with arms stretched wide" loading="lazy" decoding="async"
+                onerror="this.src='assets/portrait.webp'">
+            </div>
+            <p class="jz-pose-caption">Gautam Sharma &middot; Builder &amp; CSE Undergrad</p>
+          </div>
+
+          <!-- Top-Left Card: Academic Qualification (NOT projects) -->
+          <div class="jz-card jz-card--tl" data-desk-card>
+            <div class="jz-qual-head">
+              <span class="jz-pill">QUALIFICATION</span>
+              <span class="jz-crest">
+                <img src="assets/badges/bmiet.png" width="72" height="72" alt="BMIET Sonipat crest" loading="lazy">
+              </span>
+            </div>
+            <h3 class="jz-card-h">B.Tech, Computer Science &amp; Engineering</h3>
+            <p class="jz-card-sub">B.M. Institute of Engineering &amp; Technology (BMIET), Sonipat.</p>
+            <div class="jz-qual-rows">
+              <div><span>Duration</span><strong>2024 &ndash; 2028</strong></div>
+              <div><span>Status</span><strong>CSE Undergrad</strong></div>
+            </div>
+          </div>
+
+          <!-- Top-Right Card: About Me Intro -->
+          <div class="jz-card jz-card--tr" data-desk-card>
+            <span class="jz-pill">ABOUT ME</span>
+            <h3 class="jz-card-h" style="margin-top:10px">I&rsquo;m <em>Gautam</em></h3>
+            <p class="jz-card-sub">Based in the Delhi NCR area. Studying Computer Science while learning by building
+              software inside live teams rather than only classroom exercises.</p>
+            <div class="jz-tr-tags">
+              <span>New Delhi, India</span>
+              <span>CS &amp; Engineering</span>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Card: Internship & Role Credentials -->
+          <div class="jz-card jz-card--bl" data-desk-card>
+            <span class="jz-pill">EXPERIENCE TRACK</span>
+            <div class="jz-exp-pair">
+              <div class="jz-exp-mini">
+                <div class="jz-exp-top">
+                  <span class="jz-exp-logo"><img src="assets/badges/zenzebra.png" width="44" height="44" alt=""
+                      loading="lazy"></span>
+                  <strong>ZenZebra</strong>
+                </div>
+                <span>AI Intern &middot; New Delhi</span>
+              </div>
+              <div class="jz-exp-mini">
+                <div class="jz-exp-top">
+                  <span class="jz-exp-logo"><img src="assets/badges/white-athens.png" width="44" height="44" alt=""
+                      loading="lazy"></span>
+                  <strong>White Athens</strong>
+                </div>
+                <span>AI Intern &middot; Remote</span>
+              </div>
+            </div>
+            <div class="jz-exp-foot">
+              <span>+ HireOX.AI (Frontend, 2025)</span>
+              <a class="jz-jump" href="#experience" data-nav>Timeline &darr;</a>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Card: Personal Profile & Mindset -->
+          <div class="jz-card jz-card--br" data-desk-card>
+            <div class="jz-ui-head">
+              <div>
+                <span class="jz-pill jz-pill--soft">WHO I AM</span>
+                <h3 class="jz-ui-title">Gautam <em>Sharma</em></h3>
+              </div>
+              <span class="jz-ui-loc">Delhi NCR<br>Full-Stack &amp; AI</span>
+            </div>
+            <div class="jz-ui-grid">
+              <div class="jz-ui-cell"><span>Location</span><strong>New Delhi, India</strong></div>
+              <div class="jz-ui-cell"><span>College</span><strong>BMIET, Sonipat</strong></div>
+              <div class="jz-ui-cell"><span>Focus</span><strong>Next.js &amp; Python</strong></div>
+              <div class="jz-ui-cell"><span>Availability</span><strong>Open to Intern</strong></div>
+            </div>
+            <p class="jz-ethos">I like turning repetitive manual work into clean, dependable internal tools.</p>
+          </div>
+
+          <span class="jz-desk-hint" aria-hidden="true">Drag side cards to rearrange</span>
         </div>
 
-        <div class="about-layout">
-          <div class="about-copy">
-            <p class="about-lead" id="fill">I&rsquo;m Gautam, from the Delhi NCR area. I&rsquo;m studying Computer
-              Science and Engineering at B.M. Institute of Engineering &amp; Technology in Sonipat (2024&ndash;2028).
-            </p>
-            <p>I&rsquo;m currently an AI Engineer Intern at ZenZebra. Most of what I&rsquo;ve built there is small
-              internal tools for jobs people were doing by hand, like contracts, barcode labels and sales numbers.</p>
+        <dl class="ab-facts-strip" aria-label="Academic and engineering summary">
+          <div class="ab-fact">
+            <span class="ab-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10L12 5 2 10l10 5 10-5z" />
+                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+              </svg>
+            </span>
+            <div>
+              <dt>Degree</dt>
+              <dd>B.Tech Computer Science &amp; Engineering</dd>
+            </div>
+          </div>
+          <div class="ab-fact">
+            <span class="ab-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18M5 21V9l7-4 7 4v12M9 21v-6h6v6" />
+              </svg>
+            </span>
+            <div>
+              <dt>College</dt>
+              <dd>BMIET, Sonipat (2024&ndash;2028)</dd>
+            </div>
+          </div>
+          <div class="ab-fact">
+            <span class="ab-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 21h8M12 18v3" />
+              </svg>
+            </span>
+            <div>
+              <dt>Current Focus</dt>
+              <dd>Internal tools, web apps &amp; Python automation</dd>
+            </div>
+          </div>
+        </dl>
 
-            <div class="skill-groups">
-              <div class="skill-box">
-                <h3>Frontend</h3>
-                <ul class="skill-pills">
-                  <li><a href="https://www.google.com/search?q=HTML" target="_blank" rel="noopener noreferrer">HTML</a>
-                  </li>
-                  <li><a href="https://www.google.com/search?q=CSS" target="_blank" rel="noopener noreferrer">CSS</a>
-                  </li>
-                  <li><a href="https://www.google.com/search?q=JavaScript" target="_blank"
-                      rel="noopener noreferrer">JavaScript</a></li>
-                  <li><a href="https://www.google.com/search?q=TypeScript" target="_blank"
-                      rel="noopener noreferrer">TypeScript</a></li>
-                  <li><a href="https://www.google.com/search?q=React" target="_blank"
-                      rel="noopener noreferrer">React</a></li>
-                  <li><a href="https://www.google.com/search?q=Next.js" target="_blank"
-                      rel="noopener noreferrer">Next.js</a></li>
-                  <li><a href="https://www.google.com/search?q=Tailwind+CSS" target="_blank"
-                      rel="noopener noreferrer">Tailwind CSS</a></li>
-                </ul>
-              </div>
-              <div class="skill-box">
-                <h3>Backend &amp; Data</h3>
-                <ul class="skill-pills">
-                  <li><a href="https://www.google.com/search?q=Python+programming+language" target="_blank"
-                      rel="noopener noreferrer">Python</a></li>
-                  <li><a href="https://www.google.com/search?q=FastAPI" target="_blank"
-                      rel="noopener noreferrer">FastAPI</a></li>
-                  <li><a href="https://www.google.com/search?q=REST+APIs" target="_blank" rel="noopener noreferrer">REST
-                      APIs</a></li>
-                  <li><a href="https://www.google.com/search?q=pandas+python" target="_blank"
-                      rel="noopener noreferrer">pandas</a></li>
-                  <li><a href="https://www.google.com/search?q=PostgreSQL" target="_blank"
-                      rel="noopener noreferrer">PostgreSQL</a></li>
-                  <li><a href="https://www.google.com/search?q=SQL" target="_blank" rel="noopener noreferrer">SQL</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="skill-box">
-                <h3>Platforms &amp; Tools</h3>
-                <ul class="skill-pills">
-                  <li><a href="https://www.google.com/search?q=Odoo" target="_blank" rel="noopener noreferrer">Odoo</a>
-                  </li>
-                  <li><a href="https://www.google.com/search?q=Git" target="_blank" rel="noopener noreferrer">Git</a>
-                  </li>
-                  <li><a href="https://www.google.com/search?q=GitHub" target="_blank"
-                      rel="noopener noreferrer">GitHub</a></li>
-                  <li><a href="https://www.google.com/search?q=Postman" target="_blank"
-                      rel="noopener noreferrer">Postman</a></li>
-                </ul>
-              </div>
+        <div class="tools-showcase" id="skills">
+          <div class="tools-head">
+            <div class="tools-title-wrap">
+              <h3 class="tools-title">The tools I <em>already use.</em></h3>
+              <span class="tools-ring-dot" aria-hidden="true"></span>
+            </div>
+            <div class="tools-stat" aria-label="17 tools across 3 categories">
+              <span class="tools-num">17</span>
+              <span class="tools-num-meta">tools across<br>3 categories</span>
             </div>
           </div>
 
-          <aside class="about-card">
-            <div class="about-photo">
-              <img src="assets/portrait.webp" width="960" height="1280" alt="Gautam Sharma portrait" loading="lazy"
-                decoding="async" onerror="this.parentElement.hidden=true">
+          <div class="tools-arc" id="tools-arc">
+            <div class="tools-rows" id="tools-rows">
+              <div class="tools-track" id="tools-row-1" aria-label="Frontend and API tools"></div>
+              <div class="tools-track" id="tools-row-2" aria-label="Backend, Data and Platform tools"></div>
             </div>
-            <dl class="about-facts">
-              <div>
-                <dt>Degree</dt>
-                <dd>B.Tech Computer Science &amp; Engineering</dd>
-              </div>
-              <div>
-                <dt>College</dt>
-                <dd>BMIET, Sonipat (2024&ndash;2028)</dd>
-              </div>
-              <div>
-                <dt>Current Focus</dt>
-                <dd>Internal tools, web apps &amp; Python automation</dd>
-              </div>
-            </dl>
-          </aside>
+          </div>
+          <p class="tools-note">Drag horizontally or click any tool card to explore documentation</p>
         </div>
       </div>
     </section>
@@ -677,7 +746,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=19"></script>
 </body>
 
 </html>

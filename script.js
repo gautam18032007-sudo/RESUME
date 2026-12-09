@@ -256,10 +256,11 @@
   }
 
   /* ---------- fanned project deck (Projects 1-5) + right detail card ---------- */
+  const workStage = $('#work-stage');
+  const fpanel = $('#fpanel');
   const fcards = $$('.fcard');
   const desktopMq = matchMedia('(min-width: 1025px)');
-  let sel = 0;
-  let isDeckHovered = false;
+  let sel = -1;
   let swapTimer = null;
 
   function applyCardContent(i) {
@@ -291,11 +292,25 @@
     pips.forEach((dot, k) => dot.classList.toggle('on', k === i));
   }
 
+  function clearSelection() {
+    sel = -1;
+    if (workStage) workStage.classList.remove('has-selection');
+    if (fpanel) fpanel.setAttribute('aria-hidden', 'true');
+    fcards.forEach((c) => {
+      c.classList.remove('on');
+      c.setAttribute('aria-selected', 'false');
+    });
+  }
+
   function selectCard(i, animate = false) {
     if (!fcards.length) return;
     const next = ((i % fcards.length) + fcards.length) % fcards.length;
+    const wasSelected = sel >= 0;
     const changed = next !== sel;
     sel = next;
+
+    if (workStage) workStage.classList.add('has-selection');
+    if (fpanel) fpanel.setAttribute('aria-hidden', 'false');
 
     fcards.forEach((c, k) => {
       const on = k === sel;
@@ -304,7 +319,7 @@
     });
 
     const swapEl = $('#fp-swap');
-    if (animate && changed && swapEl && !RM) {
+    if (animate && wasSelected && changed && swapEl && !RM) {
       clearTimeout(swapTimer);
       swapEl.classList.add('is-changing');
       swapTimer = setTimeout(() => {
@@ -314,12 +329,6 @@
     } else {
       applyCardContent(sel);
     }
-  }
-
-  const fanEl = $('#fan');
-  if (fanEl) {
-    fanEl.addEventListener('mouseenter', () => { isDeckHovered = true; });
-    fanEl.addEventListener('mouseleave', () => { isDeckHovered = false; });
   }
 
   function applyCardDeals(progress) {
@@ -338,7 +347,6 @@
       [0.50, 0.68],
       [0.72, 0.90]
     ];
-    let topVisible = 0;
     fcards.forEach((c, k) => {
       if (k === 0) {
         c.style.setProperty('--deal', '1');
@@ -350,22 +358,10 @@
       const eased = 1 - Math.pow(1 - raw, 3);
       c.style.setProperty('--deal', eased.toFixed(4));
       c.classList.toggle('is-hidden', eased < 0.08);
-      if (raw >= 0.35) topVisible = k;
     });
-    if (!isDeckHovered && topVisible !== sel) selectCard(topVisible, true);
   }
 
   function jumpToProject(idx) {
-    const track = $('#work-track');
-    if (hasGSAP && desktopMq.matches && !RM && track) {
-      const stops = [0.02, 0.25, 0.47, 0.69, 0.93];
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const dist = Math.max(0, track.offsetHeight - window.innerHeight);
-      const targetY = top + dist * (stops[idx] || 0);
-      if (lenis) lenis.scrollTo(targetY, { duration: 0.9 });
-      else window.scrollTo({ top: targetY, behavior: 'smooth' });
-      return;
-    }
     selectCard(idx, true);
   }
 
@@ -375,20 +371,19 @@
 
   if (hasGSAP && desktopMq.matches && !RM) applyCardDeals(0);
   desktopMq.addEventListener('change', () => {
-    applyCardDeals(desktopMq.matches ? 0 : 1);
+    applyCardDeals(desktopMq.matches ? (sel >= 0 ? 1 : 0) : 1);
     if (hasGSAP) ScrollTrigger.refresh();
   });
 
   fcards.forEach((card, i) => {
-    card.addEventListener('mouseenter', () => { if (desktopMq.matches && FINE) selectCard(i, true); });
-    card.addEventListener('focus', () => selectCard(i, true));
     card.addEventListener('click', () => {
-      if (desktopMq.matches && FINE) {
-        if (sel === i) openProject(card.dataset.slug);
-        else selectCard(i, true);
-      } else {
-        selectCard(i, false);
+      if (sel === i) {
         openProject(card.dataset.slug);
+      } else {
+        selectCard(i, true);
+        if (!desktopMq.matches && fpanel) {
+          setTimeout(() => fpanel.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' }), 80);
+        }
       }
     });
   });
@@ -481,8 +476,9 @@
     }, { passive: true });
   }
   if ($('#fp-open')) $('#fp-open').addEventListener('click', (e) => openProject(e.currentTarget.dataset.slug));
-  if ($('#fp-expand')) $('#fp-expand').addEventListener('click', () => openProject(PROJECTS[sel].slug));
-  if ($('#fp-shot-btn')) $('#fp-shot-btn').addEventListener('click', () => openProject(PROJECTS[sel].slug));
+  if ($('#fp-expand')) $('#fp-expand').addEventListener('click', clearSelection);
+  if ($('#fp-shot-btn')) $('#fp-shot-btn').addEventListener('click', () => { if (sel >= 0) openProject(PROJECTS[sel].slug); });
+  $$('[data-open]').forEach((btn) => btn.addEventListener('click', () => openProject(btn.dataset.open)));
   $('#d-close').addEventListener('click', closeDrawer);
   overlay.addEventListener('click', closeDrawer);
   $('#d-prev').addEventListener('click', () => openProject(PROJECTS[(cur - 1 + PROJECTS.length) % PROJECTS.length].slug));
@@ -677,8 +673,9 @@
       const workBox = $('#work').getBoundingClientRect();
       const inWork = $('#work').contains(document.activeElement) || (workBox.top <= 120 && workBox.bottom >= window.innerHeight * 0.5);
       if (inWork) {
-        if (e.key === 'ArrowRight') jumpToProject((sel + 1) % PROJECTS.length);
-        else if (e.key === 'ArrowLeft') jumpToProject((sel - 1 + PROJECTS.length) % PROJECTS.length);
+        if (e.key === 'Escape' && sel >= 0) clearSelection();
+        else if (e.key === 'ArrowRight') selectCard(sel < 0 ? 0 : (sel + 1) % PROJECTS.length, true);
+        else if (e.key === 'ArrowLeft') selectCard(sel < 0 ? PROJECTS.length - 1 : (sel - 1 + PROJECTS.length) % PROJECTS.length, true);
       }
       return;
     }
@@ -696,7 +693,8 @@
   const fromHash = () => { const m = location.hash.match(/^#work\/([\w-]+)/); if (m) openProject(m[1], false); };
   window.addEventListener('hashchange', fromHash);
   fromHash();
-  selectCard(0);
+  applyCardContent(0);
+  clearSelection();
 
   /* ---------- nav shadow & active link ---------- */
   const nav = $('#nav');
@@ -725,10 +723,7 @@
       if (opener) return;
 
       const fx = document.createElement('span');
-      fx.className = 'paw-click-ring';
-      if (t.closest('.hero, .ticker, .work, .experience, .contact, .foot, .exp-modal, .exp-overlay, .overlay, .ct-panel')) {
-        fx.classList.add('on-dark');
-      }
+      fx.className = 'paw-click-ring on-dark';
       fx.style.left = `${e.clientX}px`;
       fx.style.top = `${e.clientY}px`;
       document.body.appendChild(fx);
@@ -749,6 +744,184 @@
       });
       el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     });
+  }
+
+  /* ---------- Jackie Zhang draggable desk collage (#about .jz-desk) ---------- */
+  const jzDesk = $('#jz-desk');
+  if (jzDesk) {
+    const deskCards = $$('[data-desk-card]', jzDesk);
+    let topZ = 10;
+    const deskMq = matchMedia('(min-width: 961px)');
+    deskCards.forEach((card) => {
+      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, moved = 0;
+      card.addEventListener('pointerdown', (e) => {
+        if (!deskMq.matches || RM || e.button !== 0 || e.target.closest('button, a')) return;
+        dragging = true;
+        sx = e.clientX;
+        sy = e.clientY;
+        moved = 0;
+        ox = parseFloat(card.dataset.tx || '0');
+        oy = parseFloat(card.dataset.ty || '0');
+        topZ += 1;
+        card.style.zIndex = String(topZ);
+        card.classList.add('is-dragging');
+        if (card.setPointerCapture) card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - sx;
+        const dy = e.clientY - sy;
+        moved = Math.max(moved, Math.hypot(dx, dy));
+        const nx = ox + dx;
+        const ny = oy + dy;
+        card.dataset.tx = String(nx);
+        card.dataset.ty = String(ny);
+        card.style.setProperty('--tx', `${nx.toFixed(1)}px`);
+        card.style.setProperty('--ty', `${ny.toFixed(1)}px`);
+      });
+      const finish = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('is-dragging');
+      };
+      card.addEventListener('pointerup', finish);
+      card.addEventListener('pointercancel', finish);
+    });
+  }
+
+  /* ---------- curved 3D Tools Cylinder Showcase (#about -> webdevharsh.com) ---------- */
+  const TOOLS_ROWS = [
+    [
+      { name: 'HTML', cat: 'MARKUP', q: 'HTML', svg: '<path d="M5 3l1.3 15L12 20l5.7-2L19 3H5Z" fill="#E34F26"/><path d="M12 4.8v13.8l4.4-1.5.9-12.3H12Z" fill="#EF652A"/><path d="M7.8 8h8.3l-.2 2.1H9.9l.2 2h5.7l-.4 4.5-3.4 1-3.4-1-.2-2.4h2.1l.1 1 1.4.4 1.4-.4.2-1.8H8.2L7.8 8Z" fill="#FFF"/>' },
+      { name: 'CSS', cat: 'STYLE', q: 'CSS', svg: '<path d="M5 3l1.3 15L12 20l5.7-2L19 3H5Z" fill="#1572B6"/><path d="M12 4.8v13.8l4.4-1.5.9-12.3H12Z" fill="#33A9DC"/><path d="M7.9 8h8.2l-.2 2H11l.2 1.8h4.6l-.4 4.5-3.4 1-3.4-1-.2-2.2h2l.1.9 1.5.4 1.4-.4.2-1.9H8.3L7.9 8Z" fill="#FFF"/>' },
+      { name: 'JavaScript', cat: 'SCRIPT', q: 'JavaScript', svg: '<rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/><path d="M11 10.5v5.3c0 1.4-.8 2.2-2.1 2.2-.9 0-1.6-.4-2-1l1.1-.8c.2.4.5.6.9.6.5 0 .7-.2.7-.9v-5.4H11Zm5.9 5.5c0 1.3-1 2.1-2.5 2.1-1.3 0-2.1-.6-2.5-1.5l1.2-.7c.3.5.7.9 1.3.9.6 0 1-.3 1-.7 0-.5-.4-.7-1.2-1l-.5-.2c-1.2-.5-1.8-1.1-1.8-2.2 0-1.2.9-2 2.2-2 1 0 1.8.4 2.2 1.2l-1.2.7c-.2-.4-.5-.6-1-.6s-.8.3-.8.6c0 .4.3.6 1 .9l.5.2c1.4.6 2.1 1.2 2.1 2.3Z" fill="#111"/>' },
+      { name: 'TypeScript', cat: 'CODE', q: 'TypeScript', svg: '<rect x="3" y="3" width="18" height="18" rx="3" fill="#3178C6"/><path d="M6.4 11.4h5v1.4h-1.7v5.2H8.1v-5.2H6.4v-1.4Zm9.6 4.7c0 1.3-1 2.1-2.4 2.1-1.1 0-1.9-.5-2.3-1.2l1.1-.7c.3.4.7.7 1.2.7.5 0 .9-.2.9-.6s-.3-.6-1.1-.9l-.4-.2c-1.1-.4-1.7-1-1.7-2 0-1.1.9-1.9 2.2-1.9.9 0 1.6.4 2 1l-1 .7c-.2-.4-.5-.5-.9-.5-.4 0-.7.2-.7.6 0 .3.2.5.9.8l.4.2c1.2.5 1.8 1.1 1.8 2.2Z" fill="#FFF"/>' },
+      { name: 'React', cat: 'WEB', q: 'React', svg: '<circle cx="12" cy="12" r="2.1" fill="#0EA5E9"/><ellipse cx="12" cy="12" rx="9" ry="3.5" stroke="#0EA5E9" stroke-width="1.4" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" stroke="#0EA5E9" stroke-width="1.4" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" stroke="#0EA5E9" stroke-width="1.4" fill="none"/>' },
+      { name: 'Next.js', cat: 'WEB', q: 'Next.js', svg: '<circle cx="12" cy="12" r="9.5" fill="#111"/><path d="M8.7 15.8V8.2l7.6 9.5M15 8.2v4.8" stroke="#FFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
+      { name: 'Tailwind CSS', cat: 'CSS', q: 'Tailwind+CSS', svg: '<path d="M12 6.5c-2.6 0-4.2 1.3-4.8 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.2.7 1.8 1.3.9.9 2 2 4.3 2 2.6 0 4.2-1.3 4.8-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.2-.7-1.8-1.3-.9-.9-2-2-4.3-2ZM7.2 12.1c-2.6 0-4.2 1.3-4.8 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.2.7 1.8 1.3.9.9 2 2 4.3 2 2.6 0 4.2-1.3 4.8-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.2-.7-1.8-1.3-.9-.9-2-2-4.3-2Z" fill="#06B6D4"/>' },
+      { name: 'REST APIs', cat: 'API', q: 'REST+APIs', svg: '<circle cx="6.5" cy="12" r="2.3" stroke="#FF1F2D" stroke-width="1.8" fill="none"/><circle cx="17.5" cy="7.5" r="2.3" stroke="#111" stroke-width="1.8" fill="none"/><circle cx="17.5" cy="16.5" r="2.3" stroke="#111" stroke-width="1.8" fill="none"/><path d="M8.6 11l6.8-2.7M8.6 13l6.8 2.7" stroke="#FF1F2D" stroke-width="1.7" stroke-linecap="round"/>' },
+      { name: 'Postman', cat: 'TEST', q: 'Postman', svg: '<circle cx="12" cy="12" r="9.2" fill="#FF6C37"/><path d="M9.5 14.5l5.4-5.4M12.5 8.6l3 2.9-2.8 2.8" stroke="#FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9.2" cy="14.8" r="1.4" fill="#FFF"/>' }
+    ],
+    [
+      { name: 'Python', cat: 'CORE', q: 'Python+programming+language', svg: '<path d="M12 3.2c-3 0-2.8 1.3-2.8 1.3v1.4h2.9v.5H8s-2.9-.3-2.9 2.9c0 3.2 2.5 3.1 2.5 3.1h1.5v-1.6s-.1-1.9 1.9-1.9h3s1.8 0 1.8-1.8V4.9s.3-1.7-3.8-1.7Zm-1.5 1.1c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7Z" fill="#3776AB"/><path d="M12 20.8c3 0 2.8-1.3 2.8-1.3v-1.4h-2.9v-.5H16s2.9.3 2.9-2.9c0-3.2-2.5-3.1-2.5-3.1h-1.5v1.6s.1 1.9-1.9 1.9h-3s-1.8 0-1.8 1.8v2.2s-.3 1.7 3.8 1.7Zm1.5-1.1c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7Z" fill="#EAA300"/>' },
+      { name: 'FastAPI', cat: 'API', q: 'FastAPI', svg: '<circle cx="12" cy="12" r="9.2" fill="#009688"/><path d="M13 6.2L8.2 13h3.6l-.8 4.8L15.8 11h-3.6l.8-4.8Z" fill="#FFF"/>' },
+      { name: 'pandas', cat: 'DATA', q: 'pandas+python', svg: '<rect x="7" y="4" width="2.2" height="7" rx=".6" fill="#150458"/><rect x="7" y="13" width="2.2" height="7" rx=".6" fill="#150458"/><rect x="11" y="7" width="2.2" height="10" rx=".6" fill="#E70488"/><rect x="15" y="4" width="2.2" height="7" rx=".6" fill="#150458"/><rect x="15" y="13" width="2.2" height="7" rx=".6" fill="#FFCA00"/>' },
+      { name: 'PostgreSQL', cat: 'DATA', q: 'PostgreSQL', svg: '<path d="M15.8 6.5c-1.2-1.4-2.8-1.6-3.8-1.5-1-.1-2.6.1-3.8 1.5-1.5 1.8-1.2 4.6-.4 6.5.6 1.5 1.8 2.8 2.8 3.2.6.2 1.1 0 1.4-.5.3.5.8.7 1.4.5 1-.4 2.2-1.7 2.8-3.2.8-1.9 1.1-4.7-.4-6.5Z" stroke="#336791" stroke-width="1.6" fill="none"/><path d="M12 14.5v4.3c0 .9-.8 1.4-1.5 1.1" stroke="#336791" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="10.2" cy="9.5" r=".9" fill="#336791"/><circle cx="13.8" cy="9.5" r=".9" fill="#336791"/>' },
+      { name: 'SQL', cat: 'QUERY', q: 'SQL', svg: '<ellipse cx="12" cy="6.5" rx="6.5" ry="2.5" stroke="#336791" stroke-width="1.6" fill="none"/><path d="M5.5 6.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11M5.5 12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" stroke="#336791" stroke-width="1.6" fill="none"/>' },
+      { name: 'Odoo', cat: 'ERP', q: 'Odoo', svg: '<circle cx="7.4" cy="12" r="2.7" stroke="#714B67" stroke-width="2" fill="none"/><circle cx="16.6" cy="12" r="2.7" stroke="#8F8F8F" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="2.7" stroke="#714B67" stroke-width="2" fill="none"/>' },
+      { name: 'Git', cat: 'VCS', q: 'Git', svg: '<rect x="5.5" y="5.5" width="13" height="13" rx="2" transform="rotate(45 12 12)" fill="#F05032"/><path d="M10.5 8.8l3.2 3.2v3M12 10.5l-1.5 1.5" stroke="#FFF" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="13.7" cy="12" r="1.1" fill="#FFF"/><circle cx="13.7" cy="15.2" r="1.1" fill="#FFF"/><circle cx="10.5" cy="12" r="1.1" fill="#FFF"/>' },
+      { name: 'GitHub', cat: 'HOST', q: 'GitHub', svg: '<path d="M12 3.2a8.8 8.8 0 0 0-2.8 17.1c.4.1.6-.2.6-.4v-1.6c-2.5.5-3-1.1-3-1.1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.4.9 1.4.9.8 1.3 2 1 2.5.7.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .8-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.6-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2.1 4.2-4.1 4.4.3.3.6.8.6 1.6v2.3c0 .2.2.5.6.4A8.8 8.8 0 0 0 12 3.2Z" fill="#181717"/>' }
+    ]
+  ];
+
+  const toolsArc = $('#tools-arc');
+  const row1El = $('#tools-row-1');
+  const row2El = $('#tools-row-2');
+  if (toolsArc && row1El && row2El) {
+    const buildTile = (t, isClone) =>
+      `<a class="tool-tile" href="https://www.google.com/search?q=${t.q}" target="_blank" rel="noopener noreferrer"${isClone ? ' data-clone="true" aria-hidden="true" tabindex="-1"' : ''}>` +
+      `<span class="tool-badge" aria-hidden="true"><svg viewBox="0 0 24 24">${t.svg}</svg></span>` +
+      `<span class="tool-meta"><strong class="tool-name">${t.name}</strong><span class="tool-cat">${t.cat}</span></span>` +
+      `</a>`;
+
+    const populateRow = (el, items) => {
+      el.innerHTML = [0, 1, 2].map((rep) => items.map((t) => buildTile(t, rep > 0)).join('')).join('');
+    };
+    populateRow(row1El, TOOLS_ROWS[0]);
+    populateRow(row2El, TOOLS_ROWS[1]);
+
+    if (!RM) {
+      const tracks = [
+        { el: row1El, speed: -0.46, x: 0, half: 0 },
+        { el: row2El, speed: 0.40, x: 0, half: 0 }
+      ];
+      let toolsVisible = true;
+      let toolsPaused = false;
+      let toolsRaf = null;
+      let dragActive = false;
+      let dragStartX = 0;
+      let dragDelta = 0;
+
+      const measureTracks = () => {
+        tracks.forEach((tr) => {
+          tr.half = tr.el.scrollWidth / 3;
+          if (tr.half > 0 && tr.x === 0) tr.x = -tr.half;
+        });
+      };
+
+      const renderToolsFrame = () => {
+        if (document.hidden || !toolsVisible) { toolsRaf = null; return; }
+        const arcBox = toolsArc.getBoundingClientRect();
+        const arcCenter = arcBox.left + arcBox.width * 0.5;
+        const halfW = Math.max(arcBox.width * 0.52, 220);
+
+        tracks.forEach((tr) => {
+          if (!tr.half) return;
+          if (!toolsPaused && !dragActive) {
+            tr.x += tr.speed;
+          }
+          while (tr.x <= -tr.half * 2) tr.x += tr.half;
+          while (tr.x >= 0) tr.x -= tr.half;
+          tr.el.style.transform = `translate3d(${tr.x.toFixed(1)}px,0,0)`;
+
+          const tiles = tr.el.children;
+          for (let i = 0; i < tiles.length; i++) {
+            const tile = tiles[i];
+            const rect = tile.getBoundingClientRect();
+            const cx = rect.left + rect.width * 0.5;
+            const norm = Math.max(-1.25, Math.min(1.25, (cx - arcCenter) / halfW));
+            const absN = Math.abs(norm);
+            const rotY = norm * -34;
+            const tz = Math.pow(norm, 2) * 86 - 14;
+            const sc = 0.93 + Math.min(absN, 1) * 0.11;
+            const op = absN > 0.86 ? Math.max(0.18, 1 - (absN - 0.86) * 2.1) : 1;
+            tile.style.setProperty('--rx', `${rotY.toFixed(2)}deg`);
+            tile.style.setProperty('--tz', `${tz.toFixed(1)}px`);
+            tile.style.setProperty('--sc', sc.toFixed(3));
+            tile.style.setProperty('--op', op.toFixed(3));
+          }
+        });
+        toolsRaf = requestAnimationFrame(renderToolsFrame);
+      };
+
+      const startTools = () => {
+        if (!toolsRaf && toolsVisible && !document.hidden) toolsRaf = requestAnimationFrame(renderToolsFrame);
+      };
+
+      measureTracks();
+      startTools();
+      window.addEventListener('load', measureTracks, { passive: true });
+      window.addEventListener('resize', measureTracks, { passive: true });
+      new IntersectionObserver((es) => { toolsVisible = es[0].isIntersecting; if (toolsVisible) startTools(); }, { rootMargin: '180px' }).observe(toolsArc);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) startTools(); });
+
+      if (FINE) {
+        toolsArc.addEventListener('mouseenter', () => { toolsPaused = true; });
+        toolsArc.addEventListener('mouseleave', () => { toolsPaused = false; dragActive = false; });
+      }
+
+      toolsArc.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragActive = true;
+        dragStartX = e.clientX;
+        dragDelta = 0;
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragActive) return;
+        const dx = e.clientX - dragStartX;
+        dragStartX = e.clientX;
+        dragDelta += Math.abs(dx);
+        tracks.forEach((tr) => { tr.x += dx; });
+      }, { passive: true });
+
+      const stopDrag = () => { dragActive = false; };
+      window.addEventListener('pointerup', stopDrag, { passive: true });
+      window.addEventListener('pointercancel', stopDrag, { passive: true });
+      toolsArc.addEventListener('click', (e) => {
+        if (dragDelta > 8) { e.preventDefault(); dragDelta = 0; }
+      });
+    }
   }
 
   /* ---------- velocity ticker (pauses when offscreen or hidden) ---------- */
@@ -811,9 +984,6 @@
       onUpdate: (self) => applyCardDeals(self.progress)
     });
   }
-  if ($('#fpanel')) {
-    gsap.from('#fpanel', { y: 26, opacity: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: '#fpanel', start: 'top 88%', once: true } });
-  }
 
   // section titles + red bar draw (About, Experience, Contact)
   $$('.sec-title').forEach((t) => {
@@ -821,15 +991,14 @@
     gsap.fromTo(t, { '--bar': 0 }, { '--bar': 1, duration: 0.85, delay: 0.2, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 88%', once: true } });
   });
 
-  // about: scrubbed word-by-word highlight + skill boxes & portrait card
-  const fill = $('#fill');
-  if (fill) {
-    const words = fill.textContent.trim().split(/\s+/);
-    fill.innerHTML = words.map((w) => `<span class="fw">${w}</span>`).join(' ');
-    gsap.fromTo('.fw', { opacity: 0.25 }, { opacity: 1, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: fill, start: 'top 82%', end: 'bottom 52%', scrub: true } });
+  // about: reveal header, desk collage cards, background strip, and tools showcase
+  if ($('#about')) {
+    gsap.from('#about .ab-header > *', { y: 20, opacity: 0, duration: 0.75, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '#about .ab-header', start: 'top 86%', once: true } });
+    gsap.from('#about .jz-center-pose', { y: 20, opacity: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: '#about .jz-desk', start: 'top 86%', once: true } });
+    gsap.from('#about [data-desk-card]', { y: 24, opacity: 0, duration: 0.75, stagger: 0.08, delay: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '#about .jz-desk', start: 'top 86%', once: true } });
+    gsap.from('#about .ab-facts-strip', { y: 18, opacity: 0, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: '#about .ab-facts-strip', start: 'top 90%', once: true } });
+    gsap.from('#about .tools-head', { y: 20, opacity: 0, duration: 0.75, ease: 'power2.out', scrollTrigger: { trigger: '#about .tools-showcase', start: 'top 88%', once: true } });
   }
-  gsap.from('.skill-box', { y: 20, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.skill-groups', start: 'top 86%', once: true } });
-  gsap.from('.about-card', { y: 24, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '.about-card', start: 'top 84%', once: true } });
 
   // experience: fade badges cleanly while preserving continuous CSS lanyard float
   if ($('.exp-head')) {
